@@ -2,6 +2,12 @@
 
 ONE LINK 官网（www.one-link.net）全新设计，简体中文（`/zh-cn/`）与英文（`/en/`）双语，带语言切换。纯静态站点，文件位于仓库根目录，可直接托管在任意静态托管服务上。
 
+## GitHub Pages 项目页预览
+
+预览使用 GitHub Pages 项目网址（形如 `https://<user>.github.io/www.one-link.net/`），不要绑定自定义域名，也不要改 DNS。
+
+正式域名写在仓库根目录的 `CNAME.golive` 里（内容为 `www.one-link.net`）。预览阶段不要使用名为 `CNAME` 的文件，否则启用 Pages 后 github.io 会跳到 www.one-link.net 老站。正式上线时再把 `CNAME.golive` 改回 `CNAME`（内容不变）。
+
 ## 目录结构
 
 - `index.html`：自动跳转到 `/zh-cn/`
@@ -10,6 +16,7 @@ ONE LINK 官网（www.one-link.net）全新设计，简体中文（`/zh-cn/`）�
 - `404.html`：页面未找到（中英双语）
 - `robots.txt`、`sitemap.xml`：搜索引擎相关
 - `.nojekyll`：静态托管时不做 Jekyll 处理
+- `CNAME.golive`：正式域名。正式上线时改回 `CNAME`（见上）
 - `tools/`：生成站点的 Python 脚本（见下）
 
 「智算中心服务」菜单链接到 https://www.onelinkdcs.com（新标签页打开）。

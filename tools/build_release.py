@@ -20,22 +20,25 @@ def thanks(lang):
     return html.replace("</title>","</title>\n<meta name=\"robots\" content=\"noindex\">",1)
 
 def notfound():
-    # GitHub Pages 对任意层级的缺失路径都返回根目录的 404.html，因此这里全部使用根相对路径。
+    # 404.html 在仓库根目录。以 / 开头的根绝对路径在 GitHub Pages 项目页
+    # （/www.one-link.net/）下会指到域名根而失效，因此按该文件所在的站点根
+    # 写成相对路径：子路径预览和将来放在域名根目录都能用。
     zh=B.T["zh-CN"]; en=B.T["en"]
     def hdr(t,lang,loc_other):
         pass
     body_zh='''<section class="page-hero"><div class="hero-bg"></div><div class="wrap"><h1>页面未找到 / Page not found</h1><p class="lead">您访问的页面不存在或已被移动。<br>The page you are looking for does not exist or has been moved.</p></div></section>
-<main><section><div class="wrap" style="text-align:center"><div class="actions" style="justify-content:center"><a class="btn btn-primary" href="/zh-cn/">返回首页（简体中文）</a><a class="btn btn-outline" href="/en/">Home (English)</a></div></div></section></main>'''
+<main><section><div class="wrap" style="text-align:center"><div class="actions" style="justify-content:center"><a class="btn btn-primary" href="zh-cn/">返回首页（简体中文）</a><a class="btn btn-outline" href="en/">Home (English)</a></div></div></section></main>'''
     html=B.page("zh-CN","页面未找到 | ONE LINK",body_zh,"","")
-    # 把相对路径改成根相对路径
+    # page() 按语言目录算 ../；404 在站点根，去掉这段前缀，不要再加 /。
     import re
     def fix(m):
         attr,val=m.group(1),m.group(2)
-        if re.match(r'^(https?:|mailto:|tel:|#|/)',val): return m.group(0)
+        if re.match(r'^(https?:|mailto:|tel:|#|//)',val): return m.group(0)
         v=val
         while v.startswith("../"): v=v[3:]
-        return '%s="/%s"'%(attr,v)
-    html=re.sub(r'(href|src)="([^"]*)"',fix,html)
+        while v.startswith("/"): v=v[1:]
+        return '%s="%s"'%(attr,v)
+    html=re.sub(r'(href|src|poster)="([^"]*)"',fix,html)
     html=html.replace("</title>","</title>\n<meta name=\"robots\" content=\"noindex\">",1)
     return html
 
