@@ -26,6 +26,7 @@ T={
  about_p1="ONE LINK是一家业界领先的智算网络服务商，专注于为全球企业提供卓越的网络通信与海外ICT服务。凭借强大的技术实力和丰富的行业经验，我们在全球网络通信领域展现出卓越的服务能力，能够有效助力企业顺利出海，为其提供一站式、高效专业的ICT服务解决方案。",
  about_p2="无论是网络连接、数据中心服务、云计算解决方案还是安全防护，ONE LINK都能以卓越的服务品质，帮助企业跨越地域限制，实现全球化业务拓展与数字化转型。",
  about_more="详细介绍",
+ video_label="公司简介视频", video_title="了解 ONE LINK",
  lic_h="工信部运营牌照",
  lic=["固定网国内数据传送业务","互联网数据中心业务","内容分发网络业务","国内互联网虚拟专用网业务","互联网接入服务业务","国内多方通信服务业务"],
  svc_eyebrow="业务领域", svc_h2="一站式 ICT 服务",
@@ -95,6 +96,7 @@ T={
  about_p1="ONE LINK is the leading AI computing network service provider, dedicated to delivering outstanding network communications and overseas ICT services to enterprises worldwide. With strong technical capabilities and extensive industry experience, we have demonstrated exceptional service capabilities in global network communications, effectively helping enterprises expand overseas with one-stop, efficient and professional ICT solutions.",
  about_p2="Whether it is network connectivity, data centre services, cloud computing solutions or security protection, ONE LINK helps enterprises overcome geographical boundaries and achieve global business expansion and digital transformation with outstanding service quality.",
  about_more="Learn more",
+ video_label="Company Introduction", video_title="Discover ONE LINK",
  lic_h="MIIT operating licences",
  lic=["Domestic data transmission over fixed networks","Internet data centre (IDC) services","Content delivery network (CDN) services","Domestic Internet virtual private network (VPN) services","Internet access services","Domestic multi-party communications services"],
  svc_eyebrow="What we do", svc_h2="One-stop ICT services",
@@ -230,6 +232,14 @@ def page(lang, title, body, page_name, loc=""):
 
 NET_SVG='''<svg class="hero-net" viewBox="0 0 560 560" fill="none" aria-hidden="true"><g stroke="#7cc3ee" stroke-opacity=".35" stroke-width="1"><circle cx="280" cy="280" r="250"/><circle cx="280" cy="280" r="180"/><circle cx="280" cy="280" r="110"/><path d="M30 280h500M280 30v500M103 103l354 354M457 103 103 457"/></g><g stroke="#7cc3ee" stroke-opacity=".7" stroke-width="1.2"><path d="M280 30 460 280 280 530 100 280Z M280 100 390 280 280 460 170 280Z M100 280 280 170 460 280 280 390Z"/></g><g fill="#9fd6f5"><circle cx="280" cy="30" r="4"/><circle cx="460" cy="280" r="4"/><circle cx="280" cy="530" r="4"/><circle cx="100" cy="280" r="4"/><circle cx="390" cy="280" r="3"/><circle cx="170" cy="280" r="3"/><circle cx="280" cy="170" r="3"/><circle cx="280" cy="390" r="3"/><circle cx="280" cy="280" r="6"/></g></svg>'''
 
+def intro_video(lang, P):
+    t=T[lang]
+    slug="zh-cn" if lang=="zh-CN" else "en"
+    return f'''<section class="soft intro-video" aria-labelledby="intro-video-title"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">{t["video_label"]}</span><h2 id="intro-video-title">{t["video_title"]}</h2></div>
+<div class="intro-player"><video controls preload="none" playsinline poster="{P["assets"]}videos/poster-{slug}.jpg" width="1920" height="1080"><source src="{P["assets"]}videos/intro-{slug}.mp4" type="video/mp4"></video></div>
+</div></section>'''
+
 def home(lang):
     t=T[lang]; P=paths(lang,"")
     cards=""
@@ -249,6 +259,8 @@ def home(lang):
 <p class="lead"><span>{t["hero_lead"]}</span></p>
 <div class="actions"><a class="btn btn-primary" href="{P["network"]}">{t["hero_b1"]}</a><a class="btn btn-ghost" href="{P["contact"]}">{t["hero_b2"]}</a></div>
 </div></section>
+
+{intro_video(lang, P)}
 
 <section id="about"><div class="wrap about">
 <div><span class="eyebrow">{t["about_eyebrow"]}</span><h2>{t["about_h2"]}</h2></div>
@@ -298,6 +310,8 @@ def about(lang):
 <div class="licences"><h3>{t["lic_h"]}</h3><ul class="chips">{lic}</ul></div></div>
 <aside class="side-card"><h3>{t["members_h"]}</h3><ul class="members">{mem}</ul></aside>
 </div></section>
+
+{intro_video(lang, P)}
 
 <div class="slogan"><div class="wrap"><p>{t["slogan"]}</p></div></div>
 

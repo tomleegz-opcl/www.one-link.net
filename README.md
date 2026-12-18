@@ -6,7 +6,7 @@ ONE LINK 官网（www.one-link.net）全新设计，简体中文（`/zh-cn/`）�
 
 - `index.html`：自动跳转到 `/zh-cn/`
 - `zh-cn/`、`en/`：两种语言的页面（首页、关于 ONE LINK、网络业务、海外ICT服务、ONE LINK 动态、诚聘英才、联系我们、留言感谢页 `thanks/`）
-- `assets/`：样式表与图片（Logo、首屏背景）
+- `assets/`：样式表、图片（Logo、首屏背景）与 `assets/videos/`（公司简介视频及封面，中文 `intro-zh-cn` / 英文 `intro-en`）
 - `404.html`：页面未找到（中英双语）
 - `robots.txt`、`sitemap.xml`：搜索引擎相关
 - `.nojekyll`：静态托管时不做 Jekyll 处理
