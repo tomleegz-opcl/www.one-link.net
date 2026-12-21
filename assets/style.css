@@ -354,39 +354,32 @@ html[lang="en"] .nav>li>a{padding:0 9px;font-size:14px}
 .job-side{position:sticky;top:110px}
 .apply{display:block;margin-top:18px;text-align:center}
 /* contact */
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
-.offices{display:grid;gap:16px}
-.office{border:1px solid var(--line);border-radius:var(--r);padding:22px 26px}
-.office b{display:block;color:var(--blue);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-.office span{color:var(--ink);font-size:16px}
-.cinfo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.cinfo a{color:var(--ink);font-weight:600;font-size:18px}
-.form-card{border:1px solid var(--line);border-radius:var(--r);padding:40px;background:#fff;box-shadow:0 18px 40px rgba(7,26,51,.06)}
-.form-card h2{font-size:26px;margin-bottom:8px}
-.form-card .sub{margin-bottom:28px}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field{margin-bottom:18px}
-.field label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px}
-.field label .req{color:#c0392b;margin-left:3px}
-.field input,.field select,.field textarea{width:100%;border:1px solid #d5dce6;border-radius:var(--r);padding:12px 14px;font:inherit;font-size:15.5px;color:var(--ink);background:#fff}
-.field textarea{min-height:150px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--blue-l);border-color:var(--blue)}
-.form-note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.contact-reach,.contact-offices{display:grid;gap:24px}
+.contact-reach{grid-template-columns:repeat(2,1fr);margin-bottom:48px}
+.contact-offices{grid-template-columns:repeat(3,1fr)}
+.contact-offices-h{font-size:clamp(24px,2.4vw,32px);margin:0 0 24px}
+.contact-card{padding:32px 28px;min-height:148px}
+.contact-card b{display:block;color:var(--blue);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.contact-card a,.contact-card span{color:var(--ink);font-size:18px;font-weight:600;line-height:1.5}
+.contact-card span{font-weight:500;font-size:16px}
+.contact-card a:hover{color:var(--blue)}
 @media (max-width:980px){
-  .ov-grid,.svc-head,.duo,.contact-grid,.job-detail{grid-template-columns:1fr;gap:28px}
+  .ov-grid,.svc-head,.duo,.job-detail{grid-template-columns:1fr;gap:28px}
+  .contact-reach,.contact-offices{grid-template-columns:1fr;gap:16px}
+  .contact-reach{margin-bottom:36px}
   .feat,.feat.four,.checks,.scene3{grid-template-columns:repeat(2,1fr)}
   .steps,.steps.four{grid-template-columns:repeat(2,1fr)}
   .subnav{top:64px}
   .job-side{position:static}
 }
 @media (max-width:640px){
-  .feat,.feat.two-col,.feat.four,.checks,.checks.two-col,.scene3,.steps,.steps.four,.frow,.cinfo{grid-template-columns:1fr}
+  .feat,.feat.two-col,.feat.four,.checks,.checks.two-col,.scene3,.steps,.steps.four{grid-template-columns:1fr}
   .nitem{grid-template-columns:1fr}
   .nitem .thumb{min-height:120px}
   .nitem .body{padding:22px}
   .job{grid-template-columns:1fr}
-  .form-card{padding:26px 20px}
   .ov{padding:26px 22px}
+  .contact-card{padding:26px 22px;min-height:0}
   .pager{flex-direction:column}
 }
 
@@ -413,11 +406,8 @@ html[lang="en"] .hero-sign h1{letter-spacing:-.01em}
   .hero-sign .lead{font-size:16px;gap:12px}
   .hero-sign .lead::before,.hero-sign .lead::after{width:36px}
 }
-.cinfo .office a{white-space:nowrap;font-size:16px}
-.cinfo{grid-template-columns:auto 1fr}
 html[lang="zh-CN"] .hero-sign h1{text-wrap:balance}
 .hero-sign h1{text-wrap:balance}
-@media (max-width:640px){.cinfo{grid-template-columns:1fr}}
 .mbr{display:none}
 @media (max-width:640px){.mbr{display:block}}
 
@@ -426,7 +416,3 @@ html[lang="zh-CN"] .hero-sign h1{text-wrap:balance}
 .intro-video .sec-head{margin-bottom:28px}
 .intro-player{width:100%;max-width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0a1a33;border:1px solid var(--line);box-shadow:0 18px 40px rgba(10,26,51,.10)}
 .intro-player video{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;background:#0a1a33;border:0}
-
-/* honeypot (FormSubmit _honey) */
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
-.form-card{position:relative}

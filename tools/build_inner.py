@@ -135,30 +135,16 @@ def job_detail(lang,i):
 
 def contact(lang):
     t=B.T[lang]; c=C[lang]; k=c["contact"]; P=B.paths(lang,"contact/")
-    offices="".join('<div class="office"><b>%s</b><span>%s</span></div>'%(city,a) for city,a in zip(t["cities"],t["addrs"]))
-    opts="".join('<option>%s</option>'%x for x in k["subjects"])
-    d="zh-cn" if lang=="zh-CN" else "en"
-    subj="www.one-link.net 网站留言" if lang=="zh-CN" else "www.one-link.net enquiry"
-    form='''<form class="form-card" action="https://formsubmit.co/marketing@one-link.net" method="POST">
-<input type="hidden" name="_subject" value="%s">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_next" value="https://www.one-link.net/%s/thanks/">
-<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<h2>%s</h2><p class="sub">%s</p>
-<div class="frow"><div class="field"><label for="f-name">%s</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
-<div class="field"><label for="f-company">%s</label><input id="f-company" name="company" type="text" autocomplete="organization"></div></div>
-<div class="frow"><div class="field"><label for="f-email">%s<span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="f-tel">%s</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div></div>
-<div class="field"><label for="f-subject">%s</label><select id="f-subject" name="subject">%s</select></div>
-<div class="field"><label for="f-content">%s<span class="req">*</span></label><textarea id="f-content" name="message" required></textarea></div>
-<button class="btn btn-primary" type="submit">%s</button>
-</form>'''%(subj,d,k["form_h"],k["form_sub"],k["f_name"],k["f_company"],k["f_email"],k["f_tel"],k["f_subject"],opts,k["f_content"],k["send"])
+    offices="".join('<article class="card contact-card"><b>%s</b><span>%s</span></article>'%(city,a) for city,a in zip(t["cities"],t["addrs"]))
     s=hero(P,t,k["title"],k["lead"],crumbs(P,t,[(k["title"],None)]))
-    s+='''<main><section><div class="wrap contact-grid"><div>
-<div class="cinfo"><div class="office"><b>%s</b><a href="tel:4008630102">400-863-0102</a></div><div class="office"><b>%s</b><a href="mailto:MARKETING@ONE-LINK.NET" style="font-size:16px">MARKETING@ONE-LINK.NET</a></div></div>
-<h3 style="font-size:18px;margin:28px 0 14px">%s</h3><div class="offices">%s</div></div>
-<div>%s</div></div></section></main>'''%(k["phone_h"],k["email_h"],k["offices_h"],offices,form)
+    s+='''<main><section><div class="wrap">
+<div class="contact-reach">
+<article class="card contact-card"><b>%s</b><a href="tel:4008630102">400-863-0102</a></article>
+<article class="card contact-card"><b>%s</b><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></article>
+</div>
+<h2 class="contact-offices-h">%s</h2>
+<div class="contact-offices">%s</div>
+</div></section></main>'''%(k["phone_h"],k["email_h"],k["offices_h"],offices)
     return B.page(lang, k["title"]+" | ONE LINK", s, "contact", "contact/")
 
 def write(path,txt):
