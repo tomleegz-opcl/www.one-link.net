@@ -32,10 +32,21 @@ def hero(P,t,title,lead,cr):
 def cta(P,t):
     return '<section class="cta"><div class="wrap"><div><h2>%s</h2><p>%s</p></div><div class="actions"><a class="btn btn-primary" href="%s">%s</a><a class="btn btn-ghost" href="tel:4008630102">%s</a></div></div></section>'%(t["cta_h"],t["cta_p"],P["contact"],t["cta_b1"],t["cta_tel"])
 
+FEAT_ICONS=[
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V7z"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8 12h8M16.2 8.6 8.8 11M16.2 15.4 8.8 13"/></svg>',
+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+]
+CHIP_MARK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg>'
+
 def feat(items,cls):
-    out='<div class="feat %s">'%cls
+    out='<div class="feat chips %s">'%cls
     for i,(a,b) in enumerate(items):
-        out+='<div><span class="n">%02d</span><b>%s</b>%s</div>'%(i+1,a,('<p>%s</p>'%b) if b else "")
+        chip=" chip-only" if not b else ""
+        out+='<div class="feat-card%s"><span class="feat-ico" aria-hidden="true">%s</span><span class="n">%02d</span><b>%s</b>%s</div>'%(chip,FEAT_ICONS[i%len(FEAT_ICONS)],i+1,a,('<p>%s</p>'%b) if b else "")
     return out+'</div>'
 
 def render_blocks(svc,ui):
@@ -45,10 +56,13 @@ def render_blocks(svc,ui):
         if kind=="feat":
             out+='<div class="blk"><h4>%s</h4>%s</div>'%(h,feat(data,cls))
         elif kind=="checks":
-            out+='<div class="blk"><h4>%s</h4><ul class="checks %s">%s</ul></div>'%(h,cls,"".join('<li>%s</li>'%x for x in data))
+            chips="".join('<li><span class="chip-ico">%s</span><span>%s</span></li>'%(CHIP_MARK,x) for x in data)
+            out+='<div class="blk"><h4>%s</h4><ul class="chip-list %s">%s</ul></div>'%(h,cls,chips)
         elif kind=="duo":
             (ph,pl)=data; (sh,sl)=rest[0]
-            out+='<div class="blk duo"><div class="pain"><h4>%s</h4><ul>%s</ul></div><div class="sol"><h4>%s</h4><ul>%s</ul></div></div>'%(ph,"".join('<li>%s</li>'%x for x in pl),sh,"".join('<li>%s</li>'%x for x in sl))
+            pain="".join('<li><span>%s</span></li>'%x for x in pl)
+            sol="".join('<li><span>%s</span></li>'%x for x in sl)
+            out+='<div class="blk duo"><div class="pain"><h4>%s</h4><ul class="duo-chips">%s</ul></div><div class="sol"><h4>%s</h4><ul class="duo-chips">%s</ul></div></div>'%(ph,pain,sh,sol)
         elif kind=="scene":
             a,b=svc["scene_labels"]
             cards=""
@@ -60,23 +74,38 @@ def render_blocks(svc,ui):
             out+='<div class="blk"><h4>%s</h4><div class="scene3">%s</div></div>'%(h,cards)
     return out
 
+def net_art(P, lang, sid):
+    loc="zh-cn" if lang=="zh-CN" else "en"
+    src="%simg/network/%s/%s.svg"%(P["assets"],loc,sid)
+    return '<figure class="svc-art"><img src="%s" alt="" width="640" height="400" aria-hidden="true"></figure>'%src
+
 def network(lang):
     t=B.T[lang]; c=C[lang]; P=B.paths(lang,"network/"); ui=c["ui"]
+    loc="zh-cn" if lang=="zh-CN" else "en"
     sub='<nav class="subnav"><div class="wrap">'+"".join('<a href="#%s">%s</a>'%(g["id"],g["name"]) for g in c["groups"])+'</div></nav>'
     body=hero(P,t,c["net_title"],c["net_lead"],crumbs(P,t,[(c["net_title"],None)]))
     ov='<div class="ov-grid">'
     for g in c["groups"]:
         ov+='<div class="ov"><h3>%s</h3><ul>%s</ul></div>'%(g["name"],"".join('<li><a href="#%s"><span>%s</span><span>→</span></a></li>'%(it["id"],it["name"]) for it in g["items"]))
     ov+='</div>'
-    body+='<main>'+sub+'<section style="padding-bottom:24px"><div class="wrap"><div class="sec-head"><span class="eyebrow">%s</span><h2>%s</h2></div>%s</div></section>'%(ui["overview"],c["net_title"],ov)
-    for gi,g in enumerate(c["groups"]):
-        body+='<section class="%s" id="%s" style="padding-top:56px;padding-bottom:0"><div class="wrap"><div class="grp-head"><h2>%s</h2></div>'%("soft" if gi%2 else "",g["id"],g["name"])
+    icons='<div class="net-ico-row">'
+    for g in c["groups"]:
+        for it in g["items"]:
+            icons+='<a href="#%s"><img src="%simg/network/%s/%s.svg" alt="" width="640" height="400" aria-hidden="true"><span>%s</span></a>'%(it["id"],P["assets"],loc,it["id"],it["name"])
+    icons+='</div>'
+    body+='<main class="net-page">'+sub+'<section class="net-overview"><div class="wrap"><div class="sec-head"><span class="eyebrow">%s</span><h2>%s</h2></div>%s%s</div></section>'%(ui["overview"],c["net_title"],icons,ov)
+    svc_i=0
+    for g in c["groups"]:
+        body+='<section class="grp-intro" id="%s"><div class="wrap"><div class="grp-head"><h2>%s</h2></div></div></section>'%(g["id"],g["name"])
         for it in g["items"]:
             intro="".join('<p>%s</p>'%p for p in it["intro"])
             outro='<p class="note-line" style="margin-top:28px;font-size:16px;color:var(--text)">%s</p>'%it["outro"] if it.get("outro") else ""
-            body+='<article class="svc" id="%s"><div class="svc-head"><div><span class="cat">%s</span><h3>%s</h3></div><div class="intro">%s</div></div>%s%s</article>'%(it["id"],g["name"],it["title"],intro,render_blocks(it,ui),outro)
-        body+='</div></section>'
+            flip=" flip" if svc_i%2 else ""
+            band=" alt" if svc_i%2 else ""
+            body+='<section class="svc-band%s"><div class="wrap"><article class="svc%s" id="%s"><div class="svc-split"><div class="svc-copy"><span class="cat">%s</span><h3>%s</h3><div class="intro">%s</div></div>%s</div>%s%s</article></div></section>'%(band,flip,it["id"],g["name"],it["title"],intro,net_art(P,lang,it["id"]),render_blocks(it,ui),outro)
+            svc_i+=1
     body+=cta(P,t)+'</main>'
+    body+='<script>document.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",function(){document.body.classList.remove("menu-open")})})</script>'
     return B.page(lang, c["net_title"]+" | ONE LINK", body, "network", "network/")
 
 def tabs(P,c,active):

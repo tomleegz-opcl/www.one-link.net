@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-hidden="true"><defs>
+<linearGradient id="bgen8" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#e4f1fa"/>
+</linearGradient>
+<linearGradient id="nven8" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#143056"/><stop offset="1" stop-color="#0a1a33"/>
+</linearGradient>
+<linearGradient id="blen8" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3aa6e6"/><stop offset="1" stop-color="#0d8bd9"/>
+</linearGradient>
+<linearGradient id="glen8" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef6fc"/>
+</linearGradient>
+<pattern id="dten8" width="28" height="28" patternUnits="userSpaceOnUse">
+<circle cx="8" cy="8" r="1.1" fill="#0d8bd9" opacity=".10"/>
+</pattern>
+</defs><rect width="640" height="400" rx="24" fill="url(#bgen8)"/><rect width="640" height="400" rx="24" fill="url(#dten8)"/><rect x="1.2" y="1.2" width="637.6" height="397.6" rx="23" fill="none" stroke="#b7d4ea" stroke-width="1.6"/><circle cx="92" cy="172" r="12" fill="url(#blen8)" stroke="#0a1a33" stroke-width="2.2"/><path d="M72 210c2-16 12-24 20-24s18 8 20 24" fill="url(#nven8)" stroke="#0a1a33" stroke-width="2.2" stroke-linejoin="round"/><rect x="128" y="176" width="28" height="48" rx="6" fill="url(#glen8)" stroke="#0a1a33" stroke-width="2.2"/><rect x="133" y="184" width="18" height="30" rx="2" fill="#e8f4fc"/><circle cx="142" cy="219" r="2" fill="#0d8bd9"/><text x="112" y="292" text-anchor="middle" fill="#0a1a33" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600">User / device</text><path d="M168 200 H236" fill="none" stroke="#0d8bd9" stroke-width="3" stroke-linecap="round"/><rect x="236" y="128" width="168" height="144" rx="18" fill="url(#glen8)" stroke="#0a1a33" stroke-width="2.2"/><circle cx="320" cy="178" r="28" fill="url(#blen8)" stroke="#0a1a33" stroke-width="2.2"/><path d="M308 178 l8 8 16-18" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="220" width="104" height="10" rx="5" fill="#e8f4fc"/><rect x="284" y="238" width="72" height="8" rx="4" fill="#b7d4ea"/><text x="320" y="300" text-anchor="middle" fill="#0a1a33" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600">Identity check</text><path d="M404 200 H468" fill="none" stroke="#0d8bd9" stroke-width="3" stroke-linecap="round"/><rect x="468" y="118" width="112" height="52" rx="10" fill="url(#nven8)" stroke="#0a1a33" stroke-width="2.2"/><rect x="468" y="182" width="112" height="52" rx="10" fill="url(#blen8)" stroke="#0a1a33" stroke-width="2.2"/><rect x="468" y="246" width="112" height="52" rx="10" fill="#ffffff" stroke="#0a1a33" stroke-width="2.2"/><text x="524" y="150" text-anchor="middle" fill="#ffffff" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600">Apps</text><text x="524" y="214" text-anchor="middle" fill="#ffffff" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600">Apps</text><text x="524" y="278" text-anchor="middle" fill="#0a1a33" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="600">Apps</text></svg>
