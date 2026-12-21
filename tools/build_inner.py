@@ -29,6 +29,9 @@ def crumbs(P,t,items):
 def hero(P,t,title,lead,cr):
     return '<section class="page-hero"><div class="hero-bg"></div><div class="wrap">%s<h1>%s</h1>%s</div></section>'%(cr,title,('<p class="lead">%s</p>'%lead) if lead else "")
 
+def photo_hero(cls,title,lead,cr):
+    return '<section class="page-hero %s"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">%s<h1>%s</h1>%s</div></section>'%(cls,cr,title,('<p class="lead">%s</p>'%lead) if lead else "")
+
 def cta(P,t):
     return '<section class="cta"><div class="wrap"><div><h2>%s</h2><p>%s</p></div><div class="actions"><a class="btn btn-primary" href="%s">%s</a><a class="btn btn-ghost" href="tel:4008630102">%s</a></div></div></section>'%(t["cta_h"],t["cta_p"],P["contact"],t["cta_b1"],t["cta_tel"])
 
@@ -122,7 +125,7 @@ def news_list(lang):
     for n in c["news"]:
         items+='<a class="nitem" href="%s/"><div class="thumb">%s</div><div class="body"><time>%s</time><h3>%s</h3><p>%s</p><span class="more">%s →</span></div></a>'%(n["slug"],graphic(P),n["date"],n["title"],excerpt(n,lang),ui["read_more"])
     info=t["nav"][4][1]
-    s=hero(P,t,c["news_title"],c["news_lead"],crumbs(P,t,[(info,None),(c["news_title"],None)]))
+    s=photo_hero("news-hero",c["news_title"],c["news_lead"],crumbs(P,t,[(info,None),(c["news_title"],None)]))
     s+='<main><section><div class="wrap">%s<div class="nlist">%s</div></div></section>%s</main>'%(tabs(P,c,  "news"),items,cta(P,t))
     return B.page(lang, c["news_title"]+" | ONE LINK", s, "news", "news/")
 
@@ -150,7 +153,7 @@ def careers(lang):
     for j in c["jobs"]:
         jobs+='<a class="job" href="%s/"><div><h3>%s</h3><div class="m"><span>%s %s</span></div></div><span class="go">%s →</span></a>'%(j["slug"],j["title"],ui["posted"],j["date"],ui["view_job"])
     info=t["nav"][4][1]
-    s=hero(P,t,c["careers_title"],c["careers_lead"],crumbs(P,t,[(info,None),(c["careers_title"],None)]))
+    s=photo_hero("careers-hero",c["careers_title"],c["careers_lead"],crumbs(P,t,[(info,None),(c["careers_title"],None)]))
     s+='<main><section><div class="wrap">%s<div class="jobs">%s</div></div></section>%s</main>'%(tabs(P,c,"careers"),jobs,cta(P,t))
     return B.page(lang, c["careers_title"]+" | ONE LINK", s, "careers", "careers/")
 
