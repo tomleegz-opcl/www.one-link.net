@@ -165,8 +165,9 @@ def job_detail(lang,i):
 def contact(lang):
     t=B.T[lang]; c=C[lang]; k=c["contact"]; P=B.paths(lang,"contact/")
     zh = lang=="zh-CN"
-    hero_alt = "客户服务与全球网络连接示意图" if zh else "Illustration of customer service and global network connectivity"
-    map_alt = "上海、深圳、香港办公地点示意图" if zh else "Illustration of Shanghai, Shenzhen and Hong Kong office locations"
+    hero_alt = "全球网络连接示意图" if zh else "Illustration of global network connectivity"
+    link_alt = "上海、深圳、香港办公地点连接示意图" if zh else "Illustration connecting the Shanghai, Shenzhen and Hong Kong offices"
+    link_svg = "offices-link-zh.svg" if zh else "offices-link-en.svg"
     sky = ["skyline-shanghai.svg","skyline-shenzhen.svg","skyline-hongkong.svg"]
     offices="".join(
         '<article class="card contact-card contact-office"><img class="contact-sky" src="%simg/contact/%s" alt="" width="640" height="200" aria-hidden="true"><div class="contact-office-body"><b>%s</b><span>%s</span></div></article>'
@@ -179,10 +180,10 @@ def contact(lang):
 <article class="card contact-card"><img class="contact-ico" src="%simg/contact/icon-phone.svg" alt="" width="96" height="96" aria-hidden="true"><b>%s</b><a href="tel:4008630102">400-863-0102</a></article>
 <article class="card contact-card"><img class="contact-ico" src="%simg/contact/icon-email.svg" alt="" width="96" height="96" aria-hidden="true"><b>%s</b><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></article>
 </div>
-<figure class="contact-map"><img src="%simg/contact/offices-map.svg" alt="%s" width="640" height="360"></figure>
+<figure class="contact-link"><img src="%simg/contact/%s" alt="%s" width="640" height="280"></figure>
 <h2 class="contact-offices-h">%s</h2>
 <div class="contact-offices">%s</div>
-</div></section></main>'''%(P["assets"],k["phone_h"],P["assets"],k["email_h"],P["assets"],map_alt,k["offices_h"],offices)
+</div></section></main>'''%(P["assets"],k["phone_h"],P["assets"],k["email_h"],P["assets"],link_svg,link_alt,k["offices_h"],offices)
     return B.page(lang, k["title"]+" | ONE LINK", s, "contact", "contact/")
 
 def write(path,txt):
