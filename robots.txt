@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /zh-cn/thanks/
-Disallow: /en/thanks/
 
 Sitemap: https://www.one-link.net/sitemap.xml

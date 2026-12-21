@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成上线用的附加文件：感谢页、404 页、robots.txt、sitemap.xml、.nojekyll。
+"""生成上线用的附加文件：404 页、robots.txt、sitemap.xml、.nojekyll。
 先运行 build_prototype.py 和 build_inner.py，再运行本脚本。"""
 import os, sys, datetime
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -7,17 +7,6 @@ sys.path.insert(0, HERE)
 import build_prototype as B
 ROOT=B.ROOT
 SITE="https://www.one-link.net"
-
-TH={
- "zh-CN":dict(title="留言已提交 | ONE LINK", h="感谢您的留言", p="我们已收到您的留言，会尽快与您联系。如需紧急支持，请致电 400-863-0102。", b1="返回首页", b2="联系我们"),
- "en":dict(title="Thank You | ONE LINK", h="Thank you for your message", p="We have received your enquiry and will get back to you as soon as possible. For urgent support, please call 400-863-0102.", b1="Back to Home", b2="Contact Us"),
-}
-
-def thanks(lang):
-    t=B.T[lang]; k=TH[lang]; P=B.paths(lang,"thanks/")
-    body='<section class="page-hero"><div class="hero-bg"></div><div class="wrap"><h1>%s</h1></div></section>\n<main><section><div class="wrap" style="text-align:center;max-width:760px"><p style="font-size:18px">%s</p><div class="actions" style="justify-content:center;margin-top:28px"><a class="btn btn-primary" href="%s">%s</a><a class="btn btn-outline" href="%s">%s</a></div></div></section></main>'%(k["h"],k["p"],P["home"],k["b1"],P["contact"],k["b2"])
-    html=B.page(lang,k["title"],body,"contact","thanks/")
-    return html.replace("</title>","</title>\n<meta name=\"robots\" content=\"noindex\">",1)
 
 def notfound():
     # 404.html 在仓库根目录。以 / 开头的根绝对路径在 GitHub Pages 项目页
@@ -48,10 +37,8 @@ def w(path,txt):
     if d: os.makedirs(d,exist_ok=True)
     open(full,"w",encoding="utf-8").write(txt)
 
-w("zh-cn/thanks/index.html",thanks("zh-CN"))
-w("en/thanks/index.html",thanks("en"))
 w("404.html",notfound())
-w("robots.txt","User-agent: *\nAllow: /\nDisallow: /zh-cn/thanks/\nDisallow: /en/thanks/\n\nSitemap: %s/sitemap.xml\n"%SITE)
+w("robots.txt","User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n"%SITE)
 w(".nojekyll","")
 
 pages=[]
@@ -61,7 +48,6 @@ for dp,ds,fs in os.walk(ROOT):
         rel=os.path.relpath(os.path.join(dp,f),ROOT)
         if rel.startswith(("tools",)): continue
         url=rel[:-len("index.html")]
-        if "/thanks/" in "/"+url: continue
         pages.append(url)
 pages=sorted(set(pages), key=lambda u:(u!="", u))
 today=datetime.date.today().isoformat()
