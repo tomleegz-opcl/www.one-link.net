@@ -189,7 +189,7 @@ def header(t, lang, page, loc):
     en_on = "on" if lang=="en" else ""
     up="../"*(1+loc.count("/"))
     langsw='<div class="lang"><a href="%szh-cn/%s" class="%s" hreflang="zh-CN">简体</a><a href="%sen/%s" class="%s" hreflang="en">EN</a></div>'%(up,loc,zh_on,up,loc,en_on)
-    return f'''<div class="topbar"><div class="wrap"><a href="tel:4008630102">{t["top_tel"]}</a><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a>{langsw}</div></div>
+    return f'''<div class="topbar"><div class="wrap">{langsw}</div></div>
 <header class="header"><div class="wrap">
 <a class="logo" href="{P["home"]}"><img src="{P["assets"]}img/logo-color.png" alt="ONE LINK" width="374" height="80"></a>
 <div class="mob-lang">{langsw}</div>
