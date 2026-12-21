@@ -3,17 +3,15 @@ import os, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_prototype as B
 from content_zh_net import ZH as ZN
-from content_zh_ict import ZH2 as ZI
 from content_zh_info import ZH3 as ZF
 from content_en_net import EN as ENN
-from content_en_ict import EN2 as ENI
 from content_en_info import EN3 as ENF
 
 def merge(*ds):
     o={}
     for d in ds: o.update(d)
     return o
-C={"zh-CN":merge(ZN,ZI,ZF),"en":merge(ENN,ENI,ENF)}
+C={"zh-CN":merge(ZN,ZF),"en":merge(ENN,ENF)}
 ROOT=B.ROOT
 
 NEWS_GRAPHIC='''<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ONE LINK" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="ng{u}" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#0f4c9a"/><stop offset=".6" stop-color="#0a2c64"/><stop offset="1" stop-color="#05132a"/></radialGradient></defs><rect width="640" height="300" fill="url(#ng{u})"/><g fill="#dcefff" opacity=".7"><circle cx="60" cy="40" r="1.3"/><circle cx="150" cy="80" r="1"/><circle cx="230" cy="30" r="1.4"/><circle cx="410" cy="50" r="1.1"/><circle cx="520" cy="90" r="1.3"/><circle cx="590" cy="35" r="1"/><circle cx="330" cy="70" r="1"/><circle cx="90" cy="130" r="1"/><circle cx="560" cy="150" r="1.1"/></g><g fill="none" stroke="#6cc8ff" stroke-opacity=".45" stroke-width="1"><path d="M0 250 60 222 120 236 180 200 240 214 300 176 360 196 420 168 480 190 540 160 600 184 640 170"/><path d="M0 272 70 250 140 262 210 232 280 246 350 214 420 230 490 204 560 222 640 200"/><path d="M60 222 70 250M180 200 210 232M300 176 350 214M420 168 490 204M540 160 560 222M120 236 140 262M240 214 280 246M360 196 420 230M480 190 560 222"/><path d="M0 250 70 250 120 236 210 232 240 214 350 214 420 168 490 204 540 160 640 200"/></g><image href="{logo}" x="262" y="92" width="116" height="25"/></svg>'''
@@ -81,50 +79,6 @@ def network(lang):
     body+=cta(P,t)+'</main>'
     return B.page(lang, c["net_title"]+" | ONE LINK", body, "network", "network/")
 
-def steps(items,cls=""):
-    return '<ol class="steps %s">%s</ol>'%(cls,"".join('<li><span class="n">%02d</span><b>%s</b></li>'%(i+1,x) for i,x in enumerate(items)))
-
-def ict_overview(lang):
-    t=B.T[lang]; c=C[lang]; P=B.paths(lang,"ict/")
-    cards=""
-    for k,h,p in c["ict_cards"]:
-        cards+='<article class="card"><h3>%s</h3><p>%s</p><a class="lnk" href="%s">%s →</a></article>'%(h,p,P[k],t["about_more"] if lang=="zh-CN" else "Learn more")
-    body=hero(P,t,c["ict_title"],c["ict_lead"],crumbs(P,t,[(c["ict_title"],None)]))
-    body+='<main><section><div class="wrap split"><div class="prose"><span class="eyebrow">%s</span><h2 style="font-size:clamp(26px,2.8vw,36px);margin-bottom:24px">%s</h2>%s</div><div class="svc-grid" style="grid-template-columns:1fr;gap:20px">%s</div></div></section>%s</main>'%(c["ict_title"],c["need_h"],"".join('<p>%s</p>'%p for p in c["need"]),cards,cta(P,t))
-    return B.page(lang, c["ict_title"]+" | ONE LINK", body, "ict", "ict/")
-
-def onsite(lang):
-    t=B.T[lang]; c=C[lang]; o=c["onsite"]; P=B.paths(lang,"ict/onsite/")
-    lab_need = "痛点" if lang=="zh-CN" else "Challenges"
-    s=hero(P,t,o["title"],"",crumbs(P,t,[(c["ict_title"],P["ict"]),(o["title"],None)]))
-    s+='<main><section><div class="wrap">'
-    s+='<div class="blk" style="margin-top:0"><h4>%s</h4><ul class="checks">%s</ul></div>'%(o["targets_h"],"".join('<li>%s</li>'%x for x in o["targets"]))
-    s+='<div class="blk"><h4>%s</h4>%s</div>'%(o["impl_h"],steps(o["impl"],"four"))
-    s+='</div></section>'
-    s+='<section class="soft"><div class="wrap"><div class="sec-head"><h2>%s</h2><p>%s</p></div><div class="duo"><div class="pain"><h4>%s</h4><ul>%s</ul></div><div class="sol"><h4>%s</h4><ul>%s</ul></div></div></div></section>'%(o["maint_h"],o["maint_lead"],lab_need,"".join('<li>%s</li>'%x for x in o["maint_pain"]),o["maint_sol_h"],"".join('<li>%s</li>'%x for x in o["maint_sol"]))
-    s+='<section><div class="wrap"><div class="sec-head"><h2>%s</h2><p>%s</p></div><div class="blk" style="margin-top:0"><h4>%s</h4><ul class="checks two-col">%s</ul></div><div class="blk"><h4>%s</h4>%s</div></div></section>'%(o["health_h"],o["health_p"],o["health_scope_h"],"".join('<li>%s</li>'%x for x in o["health_scope"]),o["health_steps_h"],steps(o["health_steps"],"four"))
-    s+='<section class="soft"><div class="wrap"><div class="sec-head"><h2>%s</h2></div><div class="feat two-col">%s</div><div class="blk"><h4>%s</h4><ul class="checks" style="grid-template-columns:1fr">%s</ul></div></div></section>'%(o["scan_h"],"".join('<div><b>%s</b><p>%s</p></div>'%(a,b) for a,b in o["scan"]),o["build_h"],"".join('<li>%s</li>'%x for x in o["build"]))
-    s+='<section><div class="wrap"><div class="sec-head"><h2>%s</h2></div><div class="duo"><div class="pain"><h4>%s</h4><ul>%s</ul></div><div class="sol"><h4>%s</h4><ul>%s</ul></div></div><div class="callout" style="margin-top:32px"><h4>%s</h4><ul>%s</ul></div></div></section>'%(o["ma_h"],o["ma_pain_h"],"".join('<li>%s</li>'%x for x in o["ma_pain"]),o["ma_sol_h"],"".join('<li>%s</li>'%x for x in o["ma_sol"]),o["ma_choose_h"],"".join('<li>%s</li>'%x for x in o["ma_choose"]))
-    ph=""
-    for a,b,items in o["phases"]:
-        ph+='<li><span class="n">%s</span><b>%s</b><ul>%s</ul></li>'%(a,b,"".join('<li style="border:0;padding:0;list-style:disc;margin-left:0">%s</li>'%x for x in items))
-    s+='<section class="soft"><div class="wrap"><div class="sec-head"><h2>%s</h2><p>%s</p></div>%s<div class="blk"><h4>%s</h4><ol class="steps">%s</ol></div></div></section>'%(o["si_h"],o["si_p"],steps(o["si_steps"]),o["phases_h"],ph)
-    s+=cta(P,t)+'</main>'
-    return B.page(lang, o["title"].replace("&amp;","&")+" | "+c["ict_title"]+" | ONE LINK", s, "ict", "ict/onsite/")
-
-def outsourcing(lang):
-    t=B.T[lang]; c=C[lang]; o=c["outsourcing"]; P=B.paths(lang,"ict/outsourcing/")
-    s=hero(P,t,o["title"],"",crumbs(P,t,[(c["ict_title"],P["ict"]),(o["title"],None)]))
-    cols=""
-    for h,items in o["adv"]:
-        cols+='<div style="border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff"><div style="background:var(--blue);color:#fff;font-weight:600;text-align:center;padding:14px 10px">%s</div><ul style="list-style:none;margin:0;padding:14px 16px;text-align:center;font-size:14.5px">%s</ul></div>'%(h,"".join('<li style="padding:7px 0;border-bottom:1px dashed var(--line)">%s</li>'%x for x in items))
-    s+='<main><section><div class="wrap"><div class="sec-head"><h2>%s</h2></div><div class="adv5" style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px">%s</div></div></section>'%(o["adv_h"],cols)
-    s+='<section class="soft"><div class="wrap"><div class="sec-head"><h2>%s</h2><p>%s</p></div><div class="blk" style="margin-top:0"><h4>%s</h4>%s</div></div></section>'%(o["dc_h"],o["dc_p"],o["dc_feat_h"],feat(o["dc_feat"],""))
-    s+='<section><div class="wrap"><div class="sec-head"><h2>%s</h2>%s</div><div class="blk" style="margin-top:0"><h4>%s</h4><p style="color:var(--muted)">%s</p>%s</div></div></section>'%(o["pm_h"],"".join('<p>%s</p>'%p for p in o["pm_p"]),o["scope_h"],o["scope_p"],steps(o["scope"]))
-    s+='<section class="soft"><div class="wrap"><div class="sec-head"><h2>%s</h2><p>%s</p></div><div class="blk" style="margin-top:0"><h4>%s</h4><p>%s</p><ul class="checks">%s</ul></div></div></section>'%(o["desk_h"],o["desk_p"],o["desk_scope_h"],o["desk_scope_p"],"".join('<li>%s</li>'%x for x in o["desk_metrics"]))
-    s+=cta(P,t)+'</main>'
-    return B.page(lang, o["title"]+" | "+c["ict_title"]+" | ONE LINK", s, "ict", "ict/outsourcing/")
-
 def tabs(P,c,active):
     return '<div class="list-hero-tabs"><a href="%s" class="%s">%s</a><a href="%s" class="%s">%s</a></div>'%(P["news"],"on" if active=="news" else "",c["news_title"],P["careers"],"on" if active=="careers" else "",c["careers_title"])
 
@@ -138,7 +92,7 @@ def news_list(lang):
     items=""
     for n in c["news"]:
         items+='<a class="nitem" href="%s/"><div class="thumb">%s</div><div class="body"><time>%s</time><h3>%s</h3><p>%s</p><span class="more">%s →</span></div></a>'%(n["slug"],graphic(P),n["date"],n["title"],excerpt(n,lang),ui["read_more"])
-    info=t["nav"][5][1]
+    info=t["nav"][4][1]
     s=hero(P,t,c["news_title"],c["news_lead"],crumbs(P,t,[(info,None),(c["news_title"],None)]))
     s+='<main><section><div class="wrap">%s<div class="nlist">%s</div></div></section>%s</main>'%(tabs(P,c,  "news"),items,cta(P,t))
     return B.page(lang, c["news_title"]+" | ONE LINK", s, "news", "news/")
@@ -154,7 +108,7 @@ def news_detail(lang,i):
         ('<a href="../%s/">← %s：%s</a>'%(newer["slug"],ui["prev"],newer["title"])) if newer else "",
         P["news"],ui["back_news"],
         ('<a href="../%s/">%s：%s →</a>'%(older["slug"],ui["next"],older["title"])) if older else "")
-    info=t["nav"][5][1]
+    info=t["nav"][4][1]
     s='<main><section><div class="wrap"><article class="article">%s<div class="meta"><time>%s</time><span>%s</span></div><h1>%s</h1><div class="banner">%s</div><div class="content">%s</div>%s</article></div></section>%s</main>'%(
         crumbs(P,t,[(info,None),(c["news_title"],P["news"]),(n["title"],None)]).replace('class="crumbs"','class="crumbs" style="color:var(--muted);margin-bottom:28px"'),
         n["date"],c["news_title"],n["title"],graphic(P),content,pg,cta(P,t))
@@ -165,7 +119,7 @@ def careers(lang):
     jobs=""
     for j in c["jobs"]:
         jobs+='<a class="job" href="%s/"><div><h3>%s</h3><div class="m"><span>%s %s</span></div></div><span class="go">%s →</span></a>'%(j["slug"],j["title"],ui["posted"],j["date"],ui["view_job"])
-    info=t["nav"][5][1]
+    info=t["nav"][4][1]
     s=hero(P,t,c["careers_title"],c["careers_lead"],crumbs(P,t,[(info,None),(c["careers_title"],None)]))
     s+='<main><section><div class="wrap">%s<div class="jobs">%s</div></div></section>%s</main>'%(tabs(P,c,"careers"),jobs,cta(P,t))
     return B.page(lang, c["careers_title"]+" | ONE LINK", s, "careers", "careers/")
@@ -173,7 +127,7 @@ def careers(lang):
 def job_detail(lang,i):
     t=B.T[lang]; c=C[lang]; j=c["jobs"][i]; P=B.paths(lang,"careers/%s/"%j["slug"]); ui=c["ui"]
     secs="".join('<h2>%s</h2><ol>%s</ol>'%(h,"".join('<li>%s</li>'%x for x in items)) for h,items in j["sections"])
-    info=t["nav"][5][1]
+    info=t["nav"][4][1]
     s=hero(P,t,j["title"],"",crumbs(P,t,[(info,None),(c["careers_title"],P["careers"]),(j["title"],None)]))
     side='<aside class="side-card job-side"><h3>%s</h3><p style="margin:0 0 6px">%s：<a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></p><p style="margin:0">%s：<a href="tel:4008630102">400-863-0102</a></p><a class="btn btn-primary apply" href="mailto:MARKETING@ONE-LINK.NET?subject=%s">%s</a><a class="apply" style="display:block;text-align:center;margin-top:14px;color:#0072ce;font-weight:600" href="%s">← %s</a></aside>'%(ui["apply"],ui["apply_note"],t["f_tel"],j["title"].replace(" ","%20"),ui["apply"],P["careers"],ui["back_jobs"])
     s+='<main><section><div class="wrap job-detail"><div><p style="color:var(--muted);font-size:14.5px">%s %s</p>%s</div>%s</div></section>%s</main>'%(ui["posted"],j["date"],secs,side,cta(P,t))
@@ -214,9 +168,6 @@ def write(path,txt):
 
 for lang,d in (("zh-CN","zh-cn"),("en","en")):
     write(f"{d}/network/index.html",network(lang))
-    write(f"{d}/ict/index.html",ict_overview(lang))
-    write(f"{d}/ict/onsite/index.html",onsite(lang))
-    write(f"{d}/ict/outsourcing/index.html",outsourcing(lang))
     write(f"{d}/news/index.html",news_list(lang))
     for i,n in enumerate(C[lang]["news"]): write(f"{d}/news/{n['slug']}/index.html",news_detail(lang,i))
     write(f"{d}/careers/index.html",careers(lang))
