@@ -23,6 +23,7 @@ T={
  hero_lead="以专业网络，赋能世界级 AI",
  hero_b1="了解网络业务", hero_b2="联系我们",
  about_eyebrow="关于我们", about_h2="关于 ONE LINK",
+ about_alt="城市夜景与网络连接光弧的科技氛围图",
  about_p1="ONE LINK是一家业界领先的智算网络服务商，专注于为全球企业提供卓越的网络通信与海外ICT服务。凭借强大的技术实力和丰富的行业经验，我们在全球网络通信领域展现出卓越的服务能力，能够有效助力企业顺利出海，为其提供一站式、高效专业的ICT服务解决方案。",
  about_p2="ONE LINK DCS 专注数据中心市场，为数据中心营运商、电讯商、云端服务供应商及企业客户，提供测试及验收、机房建置、IT 设备部署、营运管理及设备维保服务。结合专业工程技术、营运管理经验及灵活服务模式，协助客户提升数据中心的营运可靠性、服务效率及成本效益。",
  about_p3="无论是网络连接、数据中心服务、云计算解决方案还是安全防护，ONE LINK都能以卓越的服务品质，帮助企业跨越地域限制，实现全球化业务拓展与数字化转型。",
@@ -91,6 +92,7 @@ T={
  hero_lead="One Link to Your AI Journey",
  hero_b1="Explore Network Services", hero_b2="Contact Us",
  about_eyebrow="About us", about_h2="About ONE LINK",
+ about_alt="Night city skyline with glowing network connection arcs",
  about_p1="ONE LINK is the leading AI computing network service provider, dedicated to delivering outstanding network communications and overseas ICT services to enterprises worldwide. With strong technical capabilities and extensive industry experience, we have demonstrated exceptional service capabilities in global network communications, effectively helping enterprises expand overseas with one-stop, efficient and professional ICT solutions.",
  about_p2="ONE LINK DCS focuses on the data centre market, providing testing and acceptance, data centre build-out, IT equipment deployment, operations management and equipment maintenance services to data centre operators, telecom carriers, cloud service providers and enterprise customers. Combining professional engineering expertise, operations management experience and flexible service models, we help customers improve the operational reliability, service efficiency and cost-effectiveness of their data centres.",
  about_p3="Whether it is network connectivity, data centre services, cloud computing solutions or security protection, ONE LINK helps enterprises overcome geographical boundaries and achieve global business expansion and digital transformation with outstanding service quality.",
@@ -262,7 +264,8 @@ def home(lang):
 {intro_video(lang, P)}
 
 <section id="about"><div class="wrap about">
-<div><span class="eyebrow">{t["about_eyebrow"]}</span><h2>{t["about_h2"]}</h2></div>
+<div class="about-intro"><span class="eyebrow">{t["about_eyebrow"]}</span><h2>{t["about_h2"]}</h2>
+<figure class="about-art"><img src="{P["assets"]}img/about-city-night.webp" alt="{t["about_alt"]}" width="864" height="1152" loading="lazy" decoding="async"></figure></div>
 <div class="body"><p>{t["about_p1"]}</p><p>{t["about_p2"]}</p><p>{t["about_p3"]}</p>
 <a class="more" href="{P["about"]}">{t["about_more"]} →</a>
 <div class="licences"><h3>{t["lic_h"]}</h3><ul class="chips">{lic}</ul></div></div>
