@@ -162,8 +162,8 @@ def job_detail(lang,i):
     s+='<main><section><div class="wrap job-detail"><div><p style="color:var(--muted);font-size:14.5px">%s %s</p>%s</div>%s</div></section>%s</main>'%(ui["posted"],j["date"],secs,side,cta(P,t))
     return B.page(lang, j["title"]+" | "+c["careers_title"]+" | ONE LINK", s, "job", "careers/%s/"%j["slug"])
 
-PHONE_ICO='<span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0d8bd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg></span>'
-EMAIL_ICO='<span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#0d8bd9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>'
+PHONE_ICO='<span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg></span>'
+EMAIL_ICO='<span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>'
 
 def contact(lang):
     t=B.T[lang]; c=C[lang]; k=c["contact"]; P=B.paths(lang,"contact/")
@@ -179,14 +179,18 @@ def contact(lang):
     )
     s='<section class="page-hero contact-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'%(
         crumbs(P,t,[(k["title"],None)]), k["title"], k["lead"])
-    s+='''<main><section><div class="wrap">
+    phone_note="业务咨询与合作洽谈" if zh else "Business inquiries and partnerships"
+    email_note="方案与报价请发邮件" if zh else "Send us your requirements for a proposal or quote"
+    call_btn="一键拨打" if zh else "Call now"
+    mail_btn="发送邮件" if zh else "Send email"
+    s+='''<main class="contact-main"><section><div class="wrap">
 <div class="contact-reach">
-<article class="card contact-card">%s<b>%s</b><a href="tel:4008630102">400-863-0102</a></article>
-<article class="card contact-card">%s<b>%s</b><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></article>
+<article class="card contact-card contact-reach-card">%s<b>%s</b><a class="contact-value" href="tel:4008630102">400-863-0102</a><p class="contact-note">%s</p><a class="contact-btn" href="tel:4008630102">%s</a></article>
+<article class="card contact-card contact-reach-card">%s<b>%s</b><a class="contact-value" href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a><p class="contact-note">%s</p><a class="contact-btn" href="mailto:MARKETING@ONE-LINK.NET">%s</a></article>
 </div>
 <h2 class="contact-offices-h">%s</h2>
 <div class="contact-offices">%s</div>
-</div></section></main>'''%(PHONE_ICO,k["phone_h"],EMAIL_ICO,k["email_h"],k["offices_h"],offices)
+</div></section></main>'''%(PHONE_ICO,k["phone_h"],phone_note,call_btn,EMAIL_ICO,k["email_h"],email_note,mail_btn,k["offices_h"],offices)
     return B.page(lang, k["title"]+" | ONE LINK", s, "contact", "contact/")
 
 def write(path,txt):
