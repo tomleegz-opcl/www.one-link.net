@@ -134,7 +134,7 @@ T={
  ab_lead="Dedicated to delivering outstanding network communications and overseas ICT services to enterprises worldwide",
  ab_bri="Actively responding to the Belt and Road Initiative and serving enterprises going global.",
  members_h="ONE LINK Group Members",
- members=["One Link (HK) Technology Co., Limited","深圳市思翊诚科技有限公司","上海百事特信息科技股份有限公司"],
+ members=["One Link (HK) Technology Co., Limited","Shenzhen Siyicheng Technology Co., Ltd.","Shanghai Baishite Information Technology Co., Ltd."],
  biz_eyebrow="What we do", biz_h2="Our services",
  biz=[("Network Services","","Internet access, leased lines, SD-WAN and SASE security services, covering Mainland China and Southeast Asia.","../network/"),
       ("AI Computing Centre Services","","AI computing centre hosting is a comprehensive service that provides the computing power, data and algorithm services required by AI applications.","")],
