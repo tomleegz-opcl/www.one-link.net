@@ -164,16 +164,26 @@ def job_detail(lang,i):
 
 def contact(lang):
     t=B.T[lang]; c=C[lang]; k=c["contact"]; P=B.paths(lang,"contact/")
-    offices="".join('<article class="card contact-card"><b>%s</b><span>%s</span></article>'%(city,a) for city,a in zip(t["cities"],t["addrs"]))
-    s=hero(P,t,k["title"],k["lead"],crumbs(P,t,[(k["title"],None)]))
+    zh = lang=="zh-CN"
+    hero_alt = "全球网络连接示意图" if zh else "Illustration of global network connectivity"
+    link_alt = "上海、深圳、香港办公地点连接示意图" if zh else "Illustration connecting the Shanghai, Shenzhen and Hong Kong offices"
+    link_svg = "offices-link-zh.svg" if zh else "offices-link-en.svg"
+    sky = ["skyline-shanghai.svg","skyline-shenzhen.svg","skyline-hongkong.svg"]
+    offices="".join(
+        '<article class="card contact-card contact-office"><img class="contact-sky" src="%simg/contact/%s" alt="" width="640" height="200" aria-hidden="true"><div class="contact-office-body"><b>%s</b><span>%s</span></div></article>'
+        %(P["assets"], sky[i], city, a) for i,(city,a) in enumerate(zip(t["cities"],t["addrs"]))
+    )
+    s='<section class="page-hero contact-hero"><div class="hero-bg"></div><div class="wrap"><div class="contact-hero-copy">%s<h1>%s</h1><p class="lead">%s</p></div><figure class="contact-hero-art"><img src="%simg/contact/hero-connect.svg" alt="%s" width="640" height="400"></figure></div></section>'%(
+        crumbs(P,t,[(k["title"],None)]), k["title"], k["lead"], P["assets"], hero_alt)
     s+='''<main><section><div class="wrap">
 <div class="contact-reach">
-<article class="card contact-card"><b>%s</b><a href="tel:4008630102">400-863-0102</a></article>
-<article class="card contact-card"><b>%s</b><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></article>
+<article class="card contact-card"><img class="contact-ico" src="%simg/contact/icon-phone.svg" alt="" width="96" height="96" aria-hidden="true"><b>%s</b><a href="tel:4008630102">400-863-0102</a></article>
+<article class="card contact-card"><img class="contact-ico" src="%simg/contact/icon-email.svg" alt="" width="96" height="96" aria-hidden="true"><b>%s</b><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></article>
 </div>
+<figure class="contact-link"><img src="%simg/contact/%s" alt="%s" width="640" height="280"></figure>
 <h2 class="contact-offices-h">%s</h2>
 <div class="contact-offices">%s</div>
-</div></section></main>'''%(k["phone_h"],k["email_h"],k["offices_h"],offices)
+</div></section></main>'''%(P["assets"],k["phone_h"],P["assets"],k["email_h"],P["assets"],link_svg,link_alt,k["offices_h"],offices)
     return B.page(lang, k["title"]+" | ONE LINK", s, "contact", "contact/")
 
 def write(path,txt):

@@ -417,6 +417,31 @@ html[lang="en"] .hero-sign h1{letter-spacing:-.01em}
 }
 html[lang="zh-CN"] .hero-sign h1{text-wrap:balance}
 .hero-sign h1{text-wrap:balance}
+
+/* contact page illustrations — scoped so other pages stay unchanged */
+.contact-hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.contact-hero-copy{min-width:0}
+.contact-hero .lead{max-width:none}
+.contact-hero-art{margin:0;min-width:0;border-radius:18px;overflow:hidden;border:1px solid rgba(122,208,255,.22);background:#0a1a33;box-shadow:0 16px 36px rgba(4,18,44,.28)}
+.contact-hero-art img,.contact-link img,.contact-sky,.contact-ico{width:100%;height:auto;display:block}
+.contact-ico{width:64px;height:64px;margin-bottom:18px;border-radius:16px}
+.contact-card a{overflow-wrap:anywhere}
+.contact-link{margin:0 0 36px;border-radius:18px;overflow:hidden;border:1px solid rgba(13,139,217,.22);background:#0a1a33;box-shadow:0 12px 28px rgba(10,26,51,.10)}
+.contact-office{padding:0;overflow:hidden;min-height:0}
+.contact-sky{background:#0a1a33;border-bottom:1px solid rgba(13,139,217,.18)}
+.contact-office-body{padding:24px 28px 28px}
+@media (max-width:980px){
+  .contact-hero .wrap{grid-template-columns:1fr;gap:28px}
+  .contact-hero-art{max-width:560px}
+  .contact-link{margin-bottom:28px}
+}
+@media (max-width:640px){
+  .contact-hero .wrap{padding-top:56px;padding-bottom:56px}
+  .contact-ico{width:56px;height:56px;margin-bottom:14px}
+  .contact-office-body{padding:20px 22px 24px}
+  .contact-link{margin-bottom:24px;border-radius:14px}
+  .contact-hero-art{border-radius:14px}
+}
 .mbr{display:none}
 @media (max-width:640px){.mbr{display:block}}
 

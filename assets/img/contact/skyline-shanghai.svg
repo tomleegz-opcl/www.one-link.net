@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" width="640" height="200" role="img" aria-hidden="true">
+<defs>
+<linearGradient id="skysh" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0a1a33"/><stop offset=".62" stop-color="#0d3a66"/><stop offset="1" stop-color="#0d8bd9"/>
+</linearGradient>
+<linearGradient id="silsh" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#d7f1ff"/><stop offset=".35" stop-color="#3aa6e6"/><stop offset="1" stop-color="#0a1a33"/>
+</linearGradient>
+<linearGradient id="sil2sh" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#9ad8ff"/><stop offset="1" stop-color="#0b2748"/>
+</linearGradient>
+<linearGradient id="fadesh" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0a1a33" stop-opacity="0"/><stop offset="1" stop-color="#0a1a33" stop-opacity=".55"/>
+</linearGradient>
+<pattern id="dtsh" width="20" height="20" patternUnits="userSpaceOnUse">
+<circle cx="1.5" cy="1.5" r=".6" fill="#9ad8ff" opacity=".18"/>
+</pattern>
+<filter id="gwsh" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="3.5" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>
+<rect width="640" height="200" fill="url(#skysh)"/>
+<rect width="640" height="200" fill="url(#dtsh)"/>
+
+<g fill="url(#sil2sh)" opacity=".55">
+<rect x="28" y="108" width="34" height="60"/><rect x="70" y="92" width="28" height="76"/>
+<rect x="430" y="100" width="32" height="68"/><rect x="470" y="84" width="26" height="84"/>
+<rect x="548" y="112" width="40" height="56"/><rect x="596" y="96" width="24" height="72"/>
+</g>
+<g fill="url(#silsh)">
+<path d="M118 168 V86 L132 74 L146 86 V168 Z"/>
+<rect x="116" y="100" width="32" height="2.2" opacity=".55"/>
+<rect x="114" y="118" width="36" height="2.2" opacity=".45"/>
+<rect x="112" y="136" width="40" height="2.2" opacity=".4"/>
+<path d="M168 168 L176 70 H214 L222 168 Z"/>
+<rect x="188" y="80" width="16" height="12" rx="1.5" fill="#0a1a33" opacity=".35"/>
+<path d="M246 168 C 242 124, 254 86, 268 52 C 286 86, 296 126, 290 168 Z"/>
+<path d="M332 168 V124" stroke="#d7f1ff" stroke-width="2.2" fill="none"/>
+<path d="M332 96 V58" stroke="#d7f1ff" stroke-width="1.8" fill="none"/>
+<path d="M332 42 V24" stroke="#d7f1ff" stroke-width="1.3" fill="none"/>
+<circle cx="332" cy="112" r="16"/>
+<circle cx="332" cy="50" r="10"/>
+<circle cx="332" cy="20" r="3.2" fill="#9ad8ff" filter="url(#gwsh)"/>
+<path d="M316 168 L324 132 H340 L348 168 Z"/>
+<rect x="372" y="78" width="36" height="90"/>
+<rect x="512" y="70" width="30" height="98"/>
+</g>
+<g fill="none" stroke="#d7f1ff" stroke-width=".7" opacity=".28">
+<path d="M380 90 H400 M380 104 H400 M380 118 H400 M380 132 H400 M380 146 H400"/>
+<path d="M518 84 H536 M518 98 H536 M518 112 H536 M518 126 H536 M518 140 H536"/>
+</g>
+<rect y="148" width="640" height="52" fill="url(#fadesh)"/>
+<path d="M0 168 H640" fill="none" stroke="#9ad8ff" stroke-width=".8" opacity=".45"/>
+</svg>
