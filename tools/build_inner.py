@@ -180,18 +180,16 @@ def contact(lang):
     )
     s='<section class="page-hero contact-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'%(
         crumbs(P,t,[(k["title"],None)]), k["title"], k["lead"])
-    phone_note="业务咨询与合作洽谈" if zh else "Business enquiries and partnerships"
-    email_note="方案与报价请发邮件" if zh else "Send us your requirements for a proposal or quote"
     call_btn="一键拨打" if zh else "Call now"
     mail_btn="发送邮件" if zh else "Send email"
     s+='''<main class="contact-main"><section><div class="wrap">
 <div class="contact-reach">
-<article class="card contact-card contact-reach-card">%s<b>%s</b><a class="contact-value" href="tel:4008630102">400-863-0102</a><p class="contact-note">%s</p><a class="contact-btn" href="tel:4008630102">%s</a></article>
-<article class="card contact-card contact-reach-card">%s<b>%s</b><a class="contact-value" href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a><p class="contact-note">%s</p><a class="contact-btn" href="mailto:MARKETING@ONE-LINK.NET">%s</a></article>
+<article class="card contact-card contact-reach-card">%s<b>%s</b><a class="contact-value" href="tel:4008630102">400-863-0102</a><a class="contact-btn" href="tel:4008630102">%s</a></article>
+<article class="card contact-card contact-reach-card">%s<b>%s</b><a class="contact-value" href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a><a class="contact-btn" href="mailto:MARKETING@ONE-LINK.NET">%s</a></article>
 </div>
 <h2 class="contact-offices-h">%s</h2>
 <div class="contact-offices">%s</div>
-</div></section></main>'''%(PHONE_ICO,k["phone_h"],phone_note,call_btn,EMAIL_ICO,k["email_h"],email_note,mail_btn,k["offices_h"],offices)
+</div></section></main>'''%(PHONE_ICO,k["phone_h"],call_btn,EMAIL_ICO,k["email_h"],mail_btn,k["offices_h"],offices)
     return B.page(lang, k["title"]+" | ONE LINK", s, "contact", "contact/")
 
 def write(path,txt):
