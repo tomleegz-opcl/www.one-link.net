@@ -16,7 +16,7 @@ groups=[
    intro=["ONE LINK is committed to providing enterprises with convenient, efficient Internet access application services, covering Mainland China and Southeast Asia. We understand that in the digital age, stable, high-speed Internet access is key to business development and everyday communication. We therefore focus on simplifying the application process and providing one-stop solutions to meet the needs of different users.",
           "In Mainland China, we work with a number of leading carriers to offer users a range of Internet access options. Whether an enterprise needs dedicated-line access or broadband services, we provide tailored application services to ensure stable, secure network connectivity.",
           "In Southeast Asia, we also have an extensive network of partners and abundant resources. We understand the specific needs and regulatory requirements of local markets and can provide users with professional Internet access consulting and application services. When multinational enterprises set up branches in Southeast Asia and need local Internet access, we provide comprehensive support and assistance."],
-   blocks=[("feat","With ONE LINK's Internet access application services, users enjoy the following advantages",[
+   blocks=[("feat","With ONE LINK's Internet access application services, users enjoy the following advantages:",[
      ("Simplified application process","We provide a one-stop service: users do not need to deal with multiple carriers and can complete every application step through us."),
      ("Professional consulting support","Our team has extensive industry experience and expertise, and can provide personalised advice to help users choose the most suitable Internet access solution."),
      ("Quality partner resources","We have close partnerships with leading carriers at home and abroad, enabling us to provide users with stable, high-speed Internet access."),
@@ -60,7 +60,7 @@ groups=[
      "Flexibility: bandwidth options of 2M, 4M, 6M, 8M, 10M, 1000M, 10GE and 100GE (node subset only); customers can adjust flexibly."], "two-col")]),
   dict(id="mpls-vpn", name="MPLS-VPN", title="MPLS-VPN",
    intro=["Drawing on PoPs across Mainland China and 250+ PoPs worldwide through integrated partner resources, ONE LINK MPLS VPN provides enterprises with a low-latency, highly secure and highly stable virtual private network. It helps enterprises connect closely with headquarters, branches, data centres, public clouds and private clouds, and keeps internal systems such as ERP running efficiently. ONE LINK MPLS VPN uses flexible traffic handling to ensure that high-priority services (voice and video) are transmitted first, keeping internal communications connected.",
-          "In addition to Layer 3 VPN services covering mainland China, MPLS VPN also offers Layer 2 EVPN services in major cities nationwide. Customers can choose EVPL (point-to-point Layer 2 links) or VPLS (multipoint-to-multipoint Layer 2 networks) according to their needs."],
+          "In addition to Layer 3 VPN services covering Mainland China, MPLS VPN also offers Layer 2 EVPN services in major cities nationwide. Customers can choose EVPL (point-to-point Layer 2 links) or VPLS (multipoint-to-multipoint Layer 2 networks) according to their needs."],
    blocks=[("feat","Product features",[
      ("Rich networking resources","62 PoPs in 39 cities nationwide, and 2000+ PoPs worldwide (integrated partner resources)"),
      ("Service quality, classes and guarantees","Multiple technologies ensure quality of service (QoS) and class of service (CoS), with end-to-end service support and highly competitive SLA guarantees"),
@@ -74,7 +74,7 @@ groups=[
      ("Video conferencing","Makes effective use of the company's existing business bandwidth to hold multipoint video conferences and reduce communication costs"),
      ("Data applications","Data is transmitted across dedicated networks, strengthening communication between offices with high security")], "four")]),
   dict(id="cloud", name="Cloud Direct Connect", title="Cloud Direct Connect",
-   intro=["As an emerging information technology, cloud computing brings new momentum to enterprise transformation and the digital economy. To realise the convenience and efficiency of cloud computing and optimise business operations and user experience, enterprises need to carefully consider network performance between users, applications and cloud services. ONE LINK Cloud DirectConnect uses the latest software-defined networking technology and cloud platform architecture to provide customers with flexible, high-speed end-to-cloud and cloud-to-cloud network connectivity."],
+   intro=["As an emerging information technology, cloud computing brings new momentum to enterprise transformation and the digital economy. To realise the convenience and efficiency of cloud computing and optimise business operations and user experience, enterprises need to carefully consider network performance between users, applications and cloud services. ONE LINK Cloud Direct Connect uses the latest software-defined networking technology and cloud platform architecture to provide customers with flexible, high-speed end-to-cloud and cloud-to-cloud network connectivity."],
    blocks=[("feat","Product features",[
      ("Secure and reliable","Efficient, fast, secure and reliable connectivity, integrating public cloud resources with network solutions to ensure consistent data processing and user experience for global enterprises"),
      ("Flexible access","Supports PCs, mobile phones and other smart devices regardless of network type, so employees can use it anytime, anywhere"),
@@ -91,7 +91,7 @@ groups=[
   dict(id="sdwan", name="SD-WAN Networking", title="SD-WAN: building an intelligent, simplified network",
    intro=["A software-defined wide area network (SD-WAN) is a virtual WAN architecture. Whatever connections your underlying equipment uses (including MPLS, LTE and Internet), traffic decisions can be made from a centralised console, allocating bandwidth at any time to where it is needed most."],
    blocks=[("feat","Product advantages",[
-     ("Simplified networking","Based on configuration rather than a centralised console, greatly simplifying management and security of hybrid networks"),
+     ("Simplified networking","Centralised configuration from a single console greatly simplifies the management and security of hybrid networks"),
      ("Rapid deployment","Plug and play with intelligent configuration; easily deploy new site connections and quickly adjust network control policies"),
      ("Visual management","Optimise your network control policies with highly visual real-time network performance reports, and enjoy high-performance business connectivity"),
      ("Multiple security guarantees","Network-wide encrypted, ultra-secure WAN infrastructure with high redundancy and reliability, supporting backup across multiple links")], "four"),
@@ -115,7 +115,7 @@ groups=[
      ("Mobile office network","Based on the ONE LINK intelligent access platform, mobile workers can use a mobile CPE or client software to quickly connect to internal enterprise applications or the origin to synchronise/query business information, or hold video conferences with headquarters, effectively ensuring secure, reliable data transmission. Visual platform management makes truly intelligent network endpoints possible."),
      ("Workplace office network","Based on ONE LINK intelligent access CPE devices and platform, provides enterprises with secure, reliable and fast access to OA/ERP/CRM systems, meeting multi-scenario access needs of office and mobile workers. Multiple endpoint types can be deployed according to user needs."),
      ("SaaS acceleration","Based on ONE LINK's globally distributed edge network, delivers ultra-low-latency access at home and abroad, helping enterprises work more efficiently."),
-     ("Cross-border site acceleration","Based on the ONE LINK intelligent access platform, mobile workers can use a mobile CPE or client software to quickly connect to internal enterprise applications or the origin to synchronise/query business information, or hold video conferences with headquarters, effectively ensuring secure, reliable data transmission. Visual platform management makes truly intelligent network endpoints possible.")], "four"),
+     ("Cross-border site acceleration","For sites spread across regions and countries, SD-WAN intelligent path selection and link optimisation improve inter-site access speed and stability.")], "four"),
     ("scene3","Industry solutions tailored to sector needs",[
      ("Enterprise information office network","ONE LINK provides flexible, centrally managed and cost-effective networking solutions for retailers, restaurants, real estate companies, chain stores and other enterprises with many outlets, solving problems such as complex traditional outlet network management, rapid outlet expansion and unstable networks."),
      ("Multi-outlet data synchronisation network","As enterprises increasingly demand flexibility, availability and innovation in underlying resources, more and more adopt hybrid multi-cloud connectivity with the tools and services best suited to their needs, improving efficiency and performance"),
@@ -131,7 +131,7 @@ groups=[
      ("ONE LINK Zero Trust Access",[
        "A zero trust access model that replaces VPN: moving beyond traditional network architectures, zero trust policies replace VPN connections, granting access based on context such as user identity, geographic location and endpoint device status, helping employees work securely anytime, anywhere.",
        "Rapidly shrinks the externally exposed asset surface: with a zero trust architecture, enterprise assets are hidden and invisible to unauthorised users, achieving true stealth and zero external exposure.",
-       "Quickly establishes a new enterprise security boundary: with remote work routine, traditional enterprise security boundaries are fading; Yunshu helps you build a new enterprise security boundary made up of trusted people, trusted endpoints and trusted devices."])),
+       "Quickly establishes a new enterprise security boundary: with remote work routine, traditional enterprise security boundaries are fading; ONE LINK helps you build a new enterprise security boundary made up of trusted people, trusted endpoints and trusted devices."])),
     ("feat","Product advantages",[
      ("Hidden assets reduce the attack surface","Converging enterprise assets onto the ONE LINK platform reduces externally exposed IPs, ports and other information, minimising the attack surface."),
      ("Least-privilege access control","Defines fine-grained access permissions by person and application, so employees have the minimum access required."),
@@ -139,7 +139,7 @@ groups=[
      ("No change to user habits","Single-agent or agentless, employees switch between internal and external networks seamlessly, improving productivity and access experience."),
      ("Continuous dynamic risk identification","Continuously assesses the risk of device and user access behaviour and alerts on abnormal behaviour."),
      ("Real-time feedback, flexible policy adjustment","Employee access to the internal network is reported to the console in real time, so administrators can gradually adjust policies based on access logs to fit access needs.")], "")]),
-  dict(id="sdr", name="SDR (Endpoint Security)", title="Endpoint Security for All Endpoints",
+  dict(id="sdr", name="SDR (Endpoint Security)", title="Comprehensive Endpoint Security",
    intro=["Helps enterprises move beyond the traditional fragmented hardware model by combining endpoint detection and response (EDR), antivirus, vulnerability remediation, DNS security, threat intelligence and other security capabilities, protecting all enterprise edges with unified security."],
    blocks=[("duo",None,("Endpoint threat challenges facing modern enterprises",[
        "Plenty of security products but data silos: many security products each handle different threats, which indirectly creates a critical problem: data silos that prevent a macro view of the enterprise's current security posture.",
