@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 680" width="520" height="680" role="img" aria-hidden="true">
+<defs>
+<linearGradient id="bgAbout" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f7fbfe"/><stop offset="1" stop-color="#e4f1fa"/>
+</linearGradient>
+<linearGradient id="nvAbout" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#143056"/><stop offset="1" stop-color="#0a1a33"/>
+</linearGradient>
+<linearGradient id="blAbout" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3aa6e6"/><stop offset="1" stop-color="#0d8bd9"/>
+</linearGradient>
+<radialGradient id="globeAbout" cx="38%" cy="32%" r="72%">
+<stop offset="0" stop-color="#ffffff"/>
+<stop offset=".55" stop-color="#e8f4fc"/>
+<stop offset="1" stop-color="#c5e3f5"/>
+</radialGradient>
+<linearGradient id="rackAbout" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#16345c"/><stop offset="1" stop-color="#0a1a33"/>
+</linearGradient>
+<pattern id="dtAbout" width="28" height="28" patternUnits="userSpaceOnUse">
+<circle cx="8" cy="8" r="1.1" fill="#0d8bd9" opacity=".10"/>
+</pattern>
+<clipPath id="globeClipAbout">
+<circle cx="248" cy="228" r="142"/>
+</clipPath>
+</defs>
+<rect width="520" height="680" rx="24" fill="url(#bgAbout)"/>
+<rect width="520" height="680" rx="24" fill="url(#dtAbout)"/>
+<rect x="1.2" y="1.2" width="517.6" height="677.6" rx="23" fill="none" stroke="#b7d4ea" stroke-width="1.6"/>
+
+<!-- orbit rings -->
+<ellipse cx="248" cy="228" rx="188" ry="62" fill="none" stroke="#7eb6d9" stroke-width="1.6" opacity=".55" transform="rotate(-18 248 228)"/>
+<ellipse cx="248" cy="228" rx="176" ry="54" fill="none" stroke="#0d8bd9" stroke-width="1.4" opacity=".28" transform="rotate(22 248 228)"/>
+
+<!-- globe -->
+<circle cx="248" cy="228" r="148" fill="url(#globeAbout)" stroke="#0a1a33" stroke-width="2.4"/>
+<g clip-path="url(#globeClipAbout)" fill="none" stroke="#7eb6d9" stroke-width="1.3" opacity=".85">
+<ellipse cx="248" cy="228" rx="148" ry="46"/>
+<ellipse cx="248" cy="228" rx="148" ry="92"/>
+<ellipse cx="248" cy="228" rx="58" ry="142"/>
+<ellipse cx="248" cy="228" rx="108" ry="142"/>
+<line x1="106" y1="228" x2="390" y2="228"/>
+<line x1="248" y1="86" x2="248" y2="370"/>
+</g>
+<g clip-path="url(#globeClipAbout)" fill="#0d8bd9" opacity=".22">
+<!-- stylised continents, not a geographic claim -->
+<path d="M148 168c18-22 46-28 62-16 10 8 8 22-4 30-16 10-18 28-8 40 8 10 4 24-10 28-18 6-38-8-46-26-8-18-6-40 6-56z"/>
+<path d="M214 150c22-8 48-2 58 16 8 14 2 28-12 34-8 4-10 16-4 24 8 12 4 28-10 34-16 8-36 0-44-16-10-18-8-42 0-58 4-8 6-22 12-34z"/>
+<path d="M292 168c20-18 52-16 68 4 12 16 8 36-8 46-10 6-12 20-4 30 10 12 6 30-10 36-18 8-40-2-48-20-10-20-8-46 2-66 4-10 0-22 0-30z"/>
+<path d="M168 268c16-6 34 2 40 16 4 12-2 24-14 28-16 6-34-4-38-18-4-12 2-22 12-26z"/>
+<path d="M318 292c18-4 36 8 38 24 2 14-10 26-26 26-18 0-32-12-32-26 0-12 8-22 20-24z"/>
+</g>
+<circle cx="248" cy="228" r="148" fill="none" stroke="#0a1a33" stroke-width="2.4"/>
+<ellipse cx="206" cy="176" rx="36" ry="18" fill="#ffffff" opacity=".35"/>
+
+<!-- network arcs -->
+<g fill="none" stroke="#0d8bd9" stroke-width="2.2" stroke-linecap="round">
+<path d="M168 168 C 196 132, 248 126, 292 154"/>
+<path d="M292 154 C 328 176, 338 214, 322 248"/>
+<path d="M322 248 C 300 286, 248 304, 206 286"/>
+<path d="M206 286 C 164 268, 148 220, 168 168"/>
+<path d="M206 286 C 236 250, 286 214, 322 248"/>
+<path d="M168 168 C 214 196, 268 214, 322 248"/>
+<path d="M292 154 C 268 196, 236 236, 206 286"/>
+</g>
+
+<!-- global nodes -->
+<g>
+<circle cx="168" cy="168" r="8" fill="#ffffff" stroke="#0a1a33" stroke-width="2"/>
+<circle cx="168" cy="168" r="3.4" fill="#0d8bd9"/>
+<circle cx="292" cy="154" r="8" fill="#ffffff" stroke="#0a1a33" stroke-width="2"/>
+<circle cx="292" cy="154" r="3.4" fill="#0d8bd9"/>
+<circle cx="206" cy="286" r="8" fill="#ffffff" stroke="#0a1a33" stroke-width="2"/>
+<circle cx="206" cy="286" r="3.4" fill="#0d8bd9"/>
+<circle cx="148" cy="236" r="7" fill="#ffffff" stroke="#0a1a33" stroke-width="2"/>
+<circle cx="148" cy="236" r="3" fill="#0d8bd9"/>
+<circle cx="248" cy="128" r="7" fill="#ffffff" stroke="#0a1a33" stroke-width="2"/>
+<circle cx="248" cy="128" r="3" fill="#0d8bd9"/>
+</g>
+
+<!-- east-asia hub nodes: Shanghai / Shenzhen / Hong Kong as unmarked points -->
+<g>
+<circle cx="322" cy="248" r="11" fill="url(#blAbout)" stroke="#0a1a33" stroke-width="2.2"/>
+<circle cx="322" cy="248" r="3.6" fill="#ffffff"/>
+<circle cx="338" cy="272" r="10" fill="url(#blAbout)" stroke="#0a1a33" stroke-width="2.2"/>
+<circle cx="338" cy="272" r="3.2" fill="#ffffff"/>
+<circle cx="312" cy="276" r="10" fill="url(#blAbout)" stroke="#0a1a33" stroke-width="2.2"/>
+<circle cx="312" cy="276" r="3.2" fill="#ffffff"/>
+<path d="M322 248 L338 272 L312 276 Z" fill="none" stroke="#0a1a33" stroke-width="1.6"/>
+</g>
+
+<!-- links from hub nodes down to the rack cluster -->
+<g fill="none" stroke="#0d8bd9" stroke-width="2.4" stroke-linecap="round">
+<path d="M312 286 C 292 340, 168 372, 118 418"/>
+<path d="M322 292 C 300 348, 248 378, 248 418"/>
+<path d="M338 282 C 356 338, 392 372, 402 418"/>
+</g>
+<circle cx="118" cy="418" r="5" fill="#0d8bd9"/>
+<circle cx="248" cy="418" r="5" fill="#0d8bd9"/>
+<circle cx="402" cy="418" r="5" fill="#0d8bd9"/>
+
+<!-- GPU / data-centre rack cluster -->
+<g>
+<!-- rack 1 -->
+<rect x="62" y="430" width="92" height="168" rx="10" fill="url(#rackAbout)" stroke="#0a1a33" stroke-width="2.2"/>
+<rect x="96" y="578" width="24" height="12" rx="2" fill="#0d8bd9"/>
+<!-- GPU trays -->
+<rect x="74" y="444" width="68" height="28" rx="4" fill="#e8f4fc"/>
+<rect x="80" y="450" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="100" y="450" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="120" y="450" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="74" y="478" width="68" height="28" rx="4" fill="#e8f4fc"/>
+<rect x="80" y="484" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="100" y="484" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="120" y="484" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="74" y="512" width="68" height="28" rx="4" fill="#e8f4fc"/>
+<rect x="80" y="518" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="100" y="518" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="120" y="518" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="74" y="546" width="68" height="22" rx="4" fill="#d5e6f2"/>
+<circle cx="86" cy="557" r="3" fill="#0d8bd9"/>
+<circle cx="98" cy="557" r="3" fill="#7eb6d9"/>
+<circle cx="110" cy="557" r="3" fill="#0d8bd9"/>
+
+<!-- rack 2 (taller, centre) -->
+<rect x="176" y="418" width="104" height="180" rx="10" fill="url(#rackAbout)" stroke="#0a1a33" stroke-width="2.2"/>
+<rect x="216" y="578" width="24" height="12" rx="2" fill="#0d8bd9"/>
+<rect x="190" y="432" width="76" height="30" rx="4" fill="#e8f4fc"/>
+<rect x="196" y="439" width="18" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="219" y="439" width="18" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="242" y="439" width="18" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="190" y="468" width="76" height="30" rx="4" fill="#e8f4fc"/>
+<rect x="196" y="475" width="18" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="219" y="475" width="18" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="242" y="475" width="18" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="190" y="504" width="76" height="30" rx="4" fill="#e8f4fc"/>
+<rect x="196" y="511" width="18" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="219" y="511" width="18" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="242" y="511" width="18" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="190" y="540" width="76" height="28" rx="4" fill="#d5e6f2"/>
+<circle cx="206" cy="554" r="3.2" fill="#0d8bd9"/>
+<circle cx="220" cy="554" r="3.2" fill="#7eb6d9"/>
+<circle cx="234" cy="554" r="3.2" fill="#0d8bd9"/>
+<circle cx="248" cy="554" r="3.2" fill="#7eb6d9"/>
+
+<!-- rack 3 -->
+<rect x="302" y="430" width="92" height="168" rx="10" fill="url(#rackAbout)" stroke="#0a1a33" stroke-width="2.2"/>
+<rect x="336" y="578" width="24" height="12" rx="2" fill="#0d8bd9"/>
+<rect x="314" y="444" width="68" height="28" rx="4" fill="#e8f4fc"/>
+<rect x="320" y="450" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="340" y="450" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="360" y="450" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="314" y="478" width="68" height="28" rx="4" fill="#e8f4fc"/>
+<rect x="320" y="484" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="340" y="484" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="360" y="484" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="314" y="512" width="68" height="28" rx="4" fill="#e8f4fc"/>
+<rect x="320" y="518" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="340" y="518" width="16" height="16" rx="2" fill="#3aa6e6"/>
+<rect x="360" y="518" width="16" height="16" rx="2" fill="#0d8bd9"/>
+<rect x="314" y="546" width="68" height="22" rx="4" fill="#d5e6f2"/>
+<circle cx="326" cy="557" r="3" fill="#0d8bd9"/>
+<circle cx="338" cy="557" r="3" fill="#7eb6d9"/>
+<circle cx="350" cy="557" r="3" fill="#0d8bd9"/>
+
+<!-- rack 4 -->
+<rect x="408" y="446" width="72" height="152" rx="10" fill="url(#rackAbout)" stroke="#0a1a33" stroke-width="2.2"/>
+<rect x="432" y="578" width="24" height="12" rx="2" fill="#0d8bd9"/>
+<rect x="418" y="460" width="52" height="26" rx="4" fill="#e8f4fc"/>
+<rect x="424" y="466" width="18" height="14" rx="2" fill="#0d8bd9"/>
+<rect x="446" y="466" width="18" height="14" rx="2" fill="#3aa6e6"/>
+<rect x="418" y="492" width="52" height="26" rx="4" fill="#e8f4fc"/>
+<rect x="424" y="498" width="18" height="14" rx="2" fill="#3aa6e6"/>
+<rect x="446" y="498" width="18" height="14" rx="2" fill="#0d8bd9"/>
+<rect x="418" y="524" width="52" height="26" rx="4" fill="#e8f4fc"/>
+<rect x="424" y="530" width="18" height="14" rx="2" fill="#0d8bd9"/>
+<rect x="446" y="530" width="18" height="14" rx="2" fill="#3aa6e6"/>
+<rect x="418" y="556" width="52" height="14" rx="3" fill="#d5e6f2"/>
+</g>
+
+<!-- floor line -->
+<rect x="54" y="598" width="432" height="6" rx="3" fill="#0a1a33" opacity=".18"/>
+
+<!-- brand word only -->
+<text x="260" y="640" text-anchor="middle" fill="#0a1a33" font-family="Inter, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700" letter-spacing="2.4">ONE LINK</text>
+</svg>
