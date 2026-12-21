@@ -74,7 +74,7 @@ contact=dict(
  offices_h="Office addresses", phone_h="Tel", email_h="Email",
  form_h="Send us a message", form_sub="Please fill in the details below and we will get back to you as soon as possible. * indicates a required field.",
  f_name="Your name", f_email="Your email", f_tel="Your phone", f_company="Company", f_subject="Subject", f_content="Message",
- subjects=["Network services","Overseas ICT services","AI computing centre services","Careers","Other"],
+ subjects=["Network services","AI computing centre services","Careers","Other"],
  send="Send", note="",
 ),
 )
