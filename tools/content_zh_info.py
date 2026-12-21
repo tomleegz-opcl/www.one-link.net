@@ -74,7 +74,7 @@ contact=dict(
  offices_h="办公地址", phone_h="联系电话", email_h="联系邮箱",
  form_h="在线留言", form_sub="请填写以下信息，我们会尽快与您联系。带 * 为必填项。",
  f_name="您的名字", f_email="您的邮箱", f_tel="您的电话", f_company="公司名称", f_subject="咨询主题", f_content="内容",
- subjects=["网络业务","海外ICT服务","智算中心服务","招聘","其他"],
+ subjects=["网络业务","智算中心服务","招聘","其他"],
  send="发送", note="",
 ),
 )
