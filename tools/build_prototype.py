@@ -193,7 +193,12 @@ def header(t, lang, page, loc):
 
 def footer(t, lang, loc=""):
     P=paths(lang,loc)
-    navs="".join('<li><a href="%s"%s>%s%s</a></li>'%(AI if k=="ai" else P[k], ' target="_blank" rel="noopener"' if k=="ai" else "", l, EXT_ICON if k=="ai" else "") for k,l in t["nav"])
+    def footer_li(k,l):
+        if k=="ai":
+            tip=t["ai_nav_tip"]
+            return '<li><a class="nav-ext" href="%s" target="_blank" rel="noopener" data-tip="%s" aria-describedby="footer-ext-tip">%s%s<span id="footer-ext-tip" class="sr-only">%s</span><span class="nav-ext-hint" aria-hidden="true">%s</span></a></li>'%(AI,tip,l,EXT_ICON,tip,tip)
+        return '<li><a href="%s">%s</a></li>'%(P[k],l)
+    navs="".join(footer_li(k,l) for k,l in t["nav"])
     addr="".join('<li><b>%s</b><span>%s</span></li>'%(c,a) for c,a in zip(t["cities"],t["addrs"]))
     return f'''<footer class="footer" id="contact"><div class="wrap">
 <div class="cols">
