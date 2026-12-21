@@ -17,6 +17,7 @@ T={
        ("SASE",[("ZTNA（零信任）","network"),("SDR（终端安全）","network"),("XDLP（数据安全）","network")])],
  info_sub=[("ONE LINK动态","info"),("诚聘英才","info")],
  contact_btn="联系我们",
+ ai_nav_tip="将在新窗口打开 ONE LINK DCS 官网 onelinkdcs.com",
  hero_kicker="ONE LINK",
  hero_h1="业界领先的@@BR@@智算网络服务商",
  hero_lead="以专业网络，赋能世界级 AI",
@@ -84,6 +85,7 @@ T={
        ("SASE",[("ZTNA (Zero Trust)","network"),("SDR (Endpoint Security)","network"),("XDLP (Data Security)","network")])],
  info_sub=[("ONE LINK News","info"),("Careers","info")],
  contact_btn="Contact Us",
+ ai_nav_tip="Opens onelinkdcs.com in a new tab",
  hero_kicker="ONE LINK",
  hero_h1="The Leading AI Computing Network Service Provider",
  hero_lead="One Link to Your AI Journey",
@@ -171,7 +173,8 @@ def header(t, lang, page, loc):
                 cols+='<div class="col"><a class="col-title" href="%s">%s</a>%s</div>'%(P["network"],title,"".join('<a href="%s">%s</a>'%(P[k],n) for (n,_),k in zip(items,keys)))
             return '<li%s><a href="%s">%s<span class="caret"></span></a><div class="drop mega">%s</div></li>'%(act,P["network"],label,cols)
         if key=="ai":
-            return '<li><a href="%s" target="_blank" rel="noopener">%s%s</a></li>'%(AI,label,EXT_ICON)
+            tip=t["ai_nav_tip"]
+            return '<li><a class="nav-ext" href="%s" target="_blank" rel="noopener" data-tip="%s" aria-describedby="nav-ext-tip">%s%s<span id="nav-ext-tip" class="sr-only">%s</span><span class="nav-ext-hint" aria-hidden="true">%s</span></a></li>'%(AI,tip,label,EXT_ICON,tip,tip)
         if key=="info":
             return '<li%s><a href="%s">%s<span class="caret"></span></a><div class="drop">%s</div></li>'%(act,P[key],label,"".join('<a href="%s">%s</a>'%(P[k],n) for (n,_),k in zip(t["info_sub"],["news","careers"])))
         return '<li%s><a href="%s">%s</a></li>'%(act,P[key],label)
