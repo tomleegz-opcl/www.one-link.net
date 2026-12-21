@@ -169,18 +169,14 @@ def job_detail(lang,i):
 
 PHONE_ICO='<span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg></span>'
 EMAIL_ICO='<span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>'
+PIN_ICO='<span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>'
 
 def contact(lang):
     t=B.T[lang]; c=C[lang]; k=c["contact"]; P=B.paths(lang,"contact/")
     zh = lang=="zh-CN"
-    photos=[
-        ("office-shanghai.webp", "上海城市夜景" if zh else "Shanghai skyline at night"),
-        ("office-shenzhen.webp", "深圳城市夜景" if zh else "Shenzhen skyline at night"),
-        ("office-hongkong.webp", "香港维港夜景" if zh else "Hong Kong Victoria Harbour at night"),
-    ]
     offices="".join(
-        '<article class="card contact-card contact-office"><img class="contact-sky" src="%simg/contact/%s" alt="%s" width="800" height="450" loading="lazy"><div class="contact-office-body"><b>%s</b><span>%s</span></div></article>'
-        %(P["assets"], photos[i][0], photos[i][1], city, a) for i,(city,a) in enumerate(zip(t["cities"],t["addrs"]))
+        '<article class="card contact-card contact-office">%s<b>%s</b><span>%s</span></article>'
+        %(PIN_ICO, city, a) for city,a in zip(t["cities"],t["addrs"])
     )
     s='<section class="page-hero contact-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'%(
         crumbs(P,t,[(k["title"],None)]), k["title"], k["lead"])
