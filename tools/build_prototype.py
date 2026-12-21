@@ -10,12 +10,11 @@ T={
  title_about="关于ONE LINK｜ONE LINK",
  desc="ONE LINK｜业界领先的智算网络服务商。以专业网络，赋能世界级 AI。",
  top_tel="电话 400-863-0102",
- nav=[("home","首页"),("about","关于ONE LINK"),("network","网络业务"),("ai","智算中心服务"),("ict","海外ICT服务"),("info","企业信息"),("contact","联系我们")],
+ nav=[("home","首页"),("about","关于ONE LINK"),("network","网络业务"),("ai","智算中心服务"),("info","企业信息"),("contact","联系我们")],
  mega=[("互联网服务",[("互联网接入","network"),("域名应用加速","network")]),
        ("专线服务",[("IEPL","network"),("MPLS-VPN","network"),("云专线","network")]),
        ("SD-WAN",[("SD-WAN组网","network"),("SAAS应用加速","network")]),
        ("SASE",[("ZTNA（零信任）","network"),("SDR（终端安全）","network"),("XDLP（数据安全）","network")])],
- ict_sub=[("现场及MA服务","ict"),("IT外包服务","ict")],
  info_sub=[("ONE LINK动态","info"),("诚聘英才","info")],
  contact_btn="联系我们",
  hero_kicker="ONE LINK",
@@ -24,16 +23,16 @@ T={
  hero_b1="了解网络业务", hero_b2="联系我们",
  about_eyebrow="关于我们", about_h2="关于 ONE LINK",
  about_p1="ONE LINK是一家业界领先的智算网络服务商，专注于为全球企业提供卓越的网络通信与海外ICT服务。凭借强大的技术实力和丰富的行业经验，我们在全球网络通信领域展现出卓越的服务能力，能够有效助力企业顺利出海，为其提供一站式、高效专业的ICT服务解决方案。",
- about_p2="无论是网络连接、数据中心服务、云计算解决方案还是安全防护，ONE LINK都能以卓越的服务品质，帮助企业跨越地域限制，实现全球化业务拓展与数字化转型。",
+ about_p2="ONE LINK DCS 专注数据中心市场，为数据中心营运商、电讯商、云端服务供应商及企业客户，提供测试及验收、机房建置、IT 设备部署、营运管理及设备维保服务。结合专业工程技术、营运管理经验及灵活服务模式，协助客户提升数据中心的营运可靠性、服务效率及成本效益。",
+ about_p3="无论是网络连接、数据中心服务、云计算解决方案还是安全防护，ONE LINK都能以卓越的服务品质，帮助企业跨越地域限制，实现全球化业务拓展与数字化转型。",
  about_more="详细介绍",
  video_label="公司简介视频", video_title="了解 ONE LINK",
  lic_h="工信部运营牌照",
  lic=["固定网国内数据传送业务","互联网数据中心业务","内容分发网络业务","国内互联网虚拟专用网业务","互联网接入服务业务","国内多方通信服务业务"],
  svc_eyebrow="业务领域", svc_h2="一站式 ICT 服务",
- svc_p="从网络连接到海外ICT服务与智算中心服务，助力企业全球化业务拓展与数字化转型。",
+ svc_p="从网络连接到智算中心服务，助力企业全球化业务拓展与数字化转型。",
  cards=[
   ("net","网络业务","互联网接入、专线、SD-WAN 与 SASE 安全服务，覆盖国内及东南亚地区。",["互联网服务","专线服务","SD-WAN","SASE"],"了解更多"),
-  ("ict","海外ICT服务","现场及MA服务、IT外包服务，由经验丰富的技术实施人员提供支持。",["现场及MA服务","IT外包服务"],"了解更多"),
   ("acc","域名应用加速","优化域名解析路径、增强网络传输效率以及智能路由调度，提升访问网站与应用的速度和稳定性。",[],"了解更多"),
  ],
  ai_h="智算中心服务", ai_p="智算中心托管服务是一种提供人工智能应用所需算力、数据和算法服务的综合性服务。",
@@ -68,8 +67,7 @@ T={
  members=["One Link (HK) Technology Co., Limited","深圳市思翊诚科技有限公司","上海百事特信息科技股份有限公司"],
  biz_eyebrow="业务领域", biz_h2="我们的业务",
  biz=[("网络业务","","互联网接入、专线、SD-WAN 与 SASE 安全服务，覆盖国内及东南亚地区。","../network/"),
-      ("智算中心服务","","智算中心托管服务是一种提供人工智能应用所需算力、数据和算法服务的综合性服务。",""),
-      ("海外ICT服务","","现场及MA服务、IT外包服务，由经验丰富的技术实施人员提供支持。","../ict/")],
+      ("智算中心服务","","智算中心托管服务是一种提供人工智能应用所需算力、数据和算法服务的综合性服务。","")],
  slogan="业界领先的智算网络服务商",
  crumb_home="首页",
 ),
@@ -79,12 +77,11 @@ T={
  title_about="About ONE LINK | ONE LINK",
  desc="ONE LINK — The Leading AI Computing Network Service Provider. One Link to Your AI Journey.",
  top_tel="Tel 400-863-0102",
- nav=[("home","Home"),("about","About ONE LINK"),("network","Network Services"),("ai","AI Computing Centre Services"),("ict","Overseas ICT Services"),("info","Corporate Information"),("contact","Contact Us")],
+ nav=[("home","Home"),("about","About ONE LINK"),("network","Network Services"),("ai","AI Computing Centre Services"),("info","Corporate Information"),("contact","Contact Us")],
  mega=[("Internet Services",[("Internet Access","network"),("Domain &amp; Application Acceleration","network")]),
        ("Leased Line Services",[("IEPL","network"),("MPLS-VPN","network"),("Cloud Direct Connect","network")]),
        ("SD-WAN",[("SD-WAN Networking","network"),("SaaS Application Acceleration","network")]),
        ("SASE",[("ZTNA (Zero Trust)","network"),("SDR (Endpoint Security)","network"),("XDLP (Data Security)","network")])],
- ict_sub=[("On-site &amp; MA Services","ict"),("IT Outsourcing Services","ict")],
  info_sub=[("ONE LINK News","info"),("Careers","info")],
  contact_btn="Contact Us",
  hero_kicker="ONE LINK",
@@ -93,16 +90,16 @@ T={
  hero_b1="Explore Network Services", hero_b2="Contact Us",
  about_eyebrow="About us", about_h2="About ONE LINK",
  about_p1="ONE LINK is the leading AI computing network service provider, dedicated to delivering outstanding network communications and overseas ICT services to enterprises worldwide. With strong technical capabilities and extensive industry experience, we have demonstrated exceptional service capabilities in global network communications, effectively helping enterprises expand overseas with one-stop, efficient and professional ICT solutions.",
- about_p2="Whether it is network connectivity, data centre services, cloud computing solutions or security protection, ONE LINK helps enterprises overcome geographical boundaries and achieve global business expansion and digital transformation with outstanding service quality.",
+ about_p2="ONE LINK DCS focuses on the data centre market, providing testing and acceptance, data centre build-out, IT equipment deployment, operations management and equipment maintenance services to data centre operators, telecom carriers, cloud service providers and enterprise customers. Combining professional engineering expertise, operations management experience and flexible service models, we help customers improve the operational reliability, service efficiency and cost-effectiveness of their data centres.",
+ about_p3="Whether it is network connectivity, data centre services, cloud computing solutions or security protection, ONE LINK helps enterprises overcome geographical boundaries and achieve global business expansion and digital transformation with outstanding service quality.",
  about_more="Learn more",
  video_label="Company Introduction", video_title="Discover ONE LINK",
  lic_h="MIIT operating licences",
  lic=["Domestic data transmission over fixed networks","Internet data centre (IDC) services","Content delivery network (CDN) services","Domestic Internet virtual private network (VPN) services","Internet access services","Domestic multi-party communications services"],
  svc_eyebrow="What we do", svc_h2="One-stop ICT services",
- svc_p="From network connectivity to overseas ICT services and AI computing centre services, we help enterprises expand globally and transform digitally.",
+ svc_p="From network connectivity to AI computing centre services, we help enterprises expand globally and transform digitally.",
  cards=[
   ("net","Network Services","Internet access, leased lines, SD-WAN and SASE security services, covering Mainland China and Southeast Asia.",["Internet Services","Leased Line Services","SD-WAN","SASE"],"Learn more"),
-  ("ict","Overseas ICT Services","On-site &amp; MA services and IT outsourcing services, supported by experienced technical implementation staff.",["On-site &amp; MA Services","IT Outsourcing Services"],"Learn more"),
   ("acc","Domain &amp; Application Acceleration","Optimised DNS resolution paths, improved network transmission efficiency and intelligent route scheduling for faster, more stable access to websites and applications.",[],"Learn more"),
  ],
  ai_h="AI Computing Centre Services", ai_p="AI computing centre hosting is a comprehensive service that provides the computing power, data and algorithm services required by AI applications.",
@@ -136,20 +133,18 @@ T={
  members=["One Link (HK) Technology Co., Limited","深圳市思翊诚科技有限公司","上海百事特信息科技股份有限公司"],
  biz_eyebrow="What we do", biz_h2="Our services",
  biz=[("Network Services","","Internet access, leased lines, SD-WAN and SASE security services, covering Mainland China and Southeast Asia.","../network/"),
-      ("AI Computing Centre Services","","AI computing centre hosting is a comprehensive service that provides the computing power, data and algorithm services required by AI applications.",""),
-      ("Overseas ICT Services","","On-site &amp; MA services and IT outsourcing services, supported by experienced technical implementation staff.","../ict/")],
+      ("AI Computing Centre Services","","AI computing centre hosting is a comprehensive service that provides the computing power, data and algorithm services required by AI applications.","")],
  slogan="The Leading AI Computing Network Service Provider",
  crumb_home="Home",
 )}
 
 ICONS={
 "net":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
-"ict":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg>',
 "acc":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
 "ai":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
 }
 
-SUB={"internet-access":"network/#internet-access","domain-acceleration":"network/#domain-acceleration","iepl":"network/#iepl","mpls-vpn":"network/#mpls-vpn","cloud":"network/#cloud","sdwan":"network/#sdwan","saas":"network/#saas","ztna":"network/#ztna","sdr":"network/#sdr","xdlp":"network/#xdlp","onsite":"ict/onsite/","outsourcing":"ict/outsourcing/","news":"news/","careers":"careers/"}
+SUB={"internet-access":"network/#internet-access","domain-acceleration":"network/#domain-acceleration","iepl":"network/#iepl","mpls-vpn":"network/#mpls-vpn","cloud":"network/#cloud","sdwan":"network/#sdwan","saas":"network/#saas","ztna":"network/#ztna","sdr":"network/#sdr","xdlp":"network/#xdlp","news":"news/","careers":"careers/"}
 MEGA_KEYS=[["internet-access","domain-acceleration"],["iepl","mpls-vpn","cloud"],["sdwan","saas"],["ztna","sdr","xdlp"]]
 NEWS_SLUGS=["shenzhen-telecom-dict","apnic","ofca-sbo","miit-licences"]
 JOB_SLUGS=["project-delivery-manager","network-operations-engineer","noc-backbone-engineer"]
@@ -161,13 +156,13 @@ def paths(lang, loc):
     up="../"*depth
     base=up+d+"/"
     other=up+("en/" if d=="zh-cn" else "zh-cn/")+loc
-    P=dict(assets=up+"assets/", home=base, about=base+"about/", network=base+"network/", ict=base+"ict/", info=base+"news/", contact=base+"contact/", other=other, base=base)
+    P=dict(assets=up+"assets/", home=base, about=base+"about/", network=base+"network/", info=base+"news/", contact=base+"contact/", other=other, base=base)
     for k,v in SUB.items(): P[k]=base+v
     return P
 
 def header(t, lang, page, loc):
     P=paths(lang, loc)
-    section={"home":"home","about":"about","network":"network","ict":"ict","news":"info","job":"info","careers":"info","contact":"contact"}.get(page,"")
+    section={"home":"home","about":"about","network":"network","news":"info","job":"info","careers":"info","contact":"contact"}.get(page,"")
     def li(key,label):
         act=' class="active"' if key==section else ""
         if key=="network":
@@ -177,10 +172,8 @@ def header(t, lang, page, loc):
             return '<li%s><a href="%s">%s<span class="caret"></span></a><div class="drop mega">%s</div></li>'%(act,P["network"],label,cols)
         if key=="ai":
             return '<li><a href="%s" target="_blank" rel="noopener">%s%s</a></li>'%(AI,label,EXT_ICON)
-        if key in("ict","info"):
-            subs=t["ict_sub"] if key=="ict" else t["info_sub"]
-            keys=["onsite","outsourcing"] if key=="ict" else ["news","careers"]
-            return '<li%s><a href="%s">%s<span class="caret"></span></a><div class="drop">%s</div></li>'%(act,P[key],label,"".join('<a href="%s">%s</a>'%(P[k],n) for (n,_),k in zip(subs,keys)))
+        if key=="info":
+            return '<li%s><a href="%s">%s<span class="caret"></span></a><div class="drop">%s</div></li>'%(act,P[key],label,"".join('<a href="%s">%s</a>'%(P[k],n) for (n,_),k in zip(t["info_sub"],["news","careers"])))
         return '<li%s><a href="%s">%s</a></li>'%(act,P[key],label)
     nav="".join(li(k,l) for k,l in t["nav"])
     zh_on = "on" if lang=="zh-CN" else ""
@@ -241,7 +234,7 @@ def intro_video(lang, P):
 def home(lang):
     t=T[lang]; P=paths(lang,"")
     cards=""
-    hrefs={"net":P["network"],"ict":P["ict"],"acc":P["network"]}
+    hrefs={"net":P["network"],"acc":P["network"]}
     for ic,h,p,subs,lnk in t["cards"]:
         sub='<div class="sub-links" style="margin-bottom:18px">'+"".join(f"<span class='chip-light'>{s}</span>" for s in subs)+"</div>" if subs else ""
         cards+=f'<article class="card"><div class="ico">{ICONS[ic]}</div><h3>{h}</h3><p>{p}</p>{sub}<a class="lnk" href="{hrefs[ic]}">{lnk} →</a></article>'
@@ -262,7 +255,7 @@ def home(lang):
 
 <section id="about"><div class="wrap about">
 <div><span class="eyebrow">{t["about_eyebrow"]}</span><h2>{t["about_h2"]}</h2></div>
-<div class="body"><p>{t["about_p1"]}</p><p>{t["about_p2"]}</p>
+<div class="body"><p>{t["about_p1"]}</p><p>{t["about_p2"]}</p><p>{t["about_p3"]}</p>
 <a class="more" href="{P["about"]}">{t["about_more"]} →</a>
 <div class="licences"><h3>{t["lic_h"]}</h3><ul class="chips">{lic}</ul></div></div>
 </div></section>
@@ -309,7 +302,7 @@ def about(lang):
 
 <section><div class="wrap split">
 <div class="prose"><span class="eyebrow">{t["about_eyebrow"]}</span><h2 style="font-size:clamp(28px,3vw,40px);margin-bottom:28px">{t["about_h2"]}</h2>
-<p>{t["about_p1"]}</p><p>{t["about_p2"]}</p><p>{t["ab_bri"]}</p>
+<p>{t["about_p1"]}</p><p>{t["about_p2"]}</p><p>{t["about_p3"]}</p><p>{t["ab_bri"]}</p>
 <div class="licences"><h3>{t["lic_h"]}</h3><ul class="chips">{lic}</ul></div></div>
 <aside class="side-card"><h3>{t["members_h"]}</h3><ul class="members">{mem}</ul></aside>
 </div></section>

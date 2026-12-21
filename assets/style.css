@@ -87,7 +87,7 @@ section{padding:104px 0}
 .chips li{list-style:none;font-size:13.5px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--text)}
 
 /* services */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px 32px;transition:.2s;display:flex;flex-direction:column}
 .card:hover{border-color:#bfd3e4;box-shadow:0 14px 34px rgba(7,26,51,.07);transform:translateY(-2px)}
 .card .ico{width:48px;height:48px;border-radius:8px;background:var(--blue-l);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
@@ -95,7 +95,7 @@ section{padding:104px 0}
 .card h3{font-size:21px;margin-bottom:12px}
 .card p{font-size:15.5px;flex:1}
 .card .lnk{color:var(--blue);font-weight:600;font-size:15px;display:inline-flex;gap:6px;align-items:center}
-.card.feature{grid-column:span 3;display:grid;grid-template-columns:1.1fr 2fr;gap:40px;align-items:center;background:var(--navy);border-color:var(--navy);color:#c5d1e1}
+.card.feature{grid-column:span 2;display:grid;grid-template-columns:1.1fr 2fr;gap:40px;align-items:center;background:var(--navy);border-color:var(--navy);color:#c5d1e1}
 .card.feature h3{color:#fff;font-size:26px}
 .card.feature .ico{background:rgba(124,195,238,.14);color:#7cc3ee}
 .sub-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -158,7 +158,7 @@ section{padding:104px 0}
 .members{list-style:none;margin:0;padding:0}
 .members li{padding:16px 0;border-top:1px solid var(--line);color:var(--ink);font-weight:500}
 .members li:first-child{border-top:0;padding-top:0}
-.biz{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.biz{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .biz .card{padding:32px 28px}
 .biz h3{font-size:19px}
 .slogan{padding:72px 0;background:var(--blue-l);text-align:center}
@@ -187,7 +187,7 @@ section{padding:104px 0}
   .svc-grid{grid-template-columns:1fr 1fr}
   .card.feature{grid-column:span 2;grid-template-columns:1fr}
   .net{grid-template-columns:1fr 1fr}
-  .biz{grid-template-columns:repeat(3,1fr)}
+  .biz{grid-template-columns:repeat(2,1fr)}
   .footer .cols{grid-template-columns:1fr 1fr}
   .cta .wrap{flex-direction:column;align-items:flex-start}
   section{padding:76px 0}
