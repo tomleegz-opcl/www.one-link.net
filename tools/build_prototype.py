@@ -63,7 +63,7 @@ T={
  f_nav="导航菜单", f_contact="联系我们", f_tel="联系电话", f_mail="联系邮箱", f_addr="联系地址",
  cities=["上海","深圳","香港"],
  addrs=["上海市普陀区宁夏路627号中智国际人才港6号楼402室","深圳市罗湖区南湖街道嘉宾路2018号深华商业大厦2207","香港九龙黄大仙新蒲岗六合街8号六合工业大厦7楼F15室"],
- copy="Copyright © 2026 ONE LINK｜业界领先的智算网络服务商", icp="苏ICP备2025176996号-1",
+ copy="Copyright © 2026 ONE LINK｜业界领先的智算网络服务商",
  # about page
  ab_lead="专注于为全球企业提供卓越的网络通信与海外ICT服务",
  ab_bri="积极响应一带一路出海号召，服务出海企业。",
@@ -135,7 +135,7 @@ T={
  f_nav="Navigation", f_contact="Contact", f_tel="Tel", f_mail="Email", f_addr="Address",
  cities=["Shanghai","Shenzhen","Hong Kong"],
  addrs=["Room 402, Building 6, Zhongzhi International Talent Port, 627 Ningxia Road, Putuo District, Shanghai","Room 2207, Shenhua Commercial Building, 2018 Jiabin Road, Nanhu Subdistrict, Luohu District, Shenzhen","Room F15, 7/F, Luk Hop Industrial Building, 8 Luk Hop Street, San Po Kong, Kowloon, Hong Kong"],
- copy="Copyright © 2026 ONE LINK — The Leading AI Computing Network Service Provider", icp="苏ICP备2025176996号-1",
+ copy="Copyright © 2026 ONE LINK — The Leading AI Computing Network Service Provider",
  ab_lead="Dedicated to delivering outstanding network communications and overseas ICT services to enterprises worldwide",
  ab_bri="Actively responding to the Belt and Road Initiative and serving enterprises going global.",
  members_h="ONE LINK Group Members",
@@ -214,7 +214,7 @@ def footer(t, lang, loc=""):
 <div><h4>{t["f_nav"]}</h4><ul>{navs}</ul></div>
 <div><h4>{t["f_contact"]}</h4><ul class="addr"><li><b>{t["f_tel"]}</b><span><a href="tel:4008630102">400-863-0102</a></span></li><li><b>{t["f_mail"]}</b><span><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></span></li>{addr}</ul></div>
 </div>
-<div class="bottom"><span>{t["copy"]}</span><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{t["icp"]}</a></div>
+<div class="bottom"><span>{t["copy"]}</span></div>
 </div></footer>'''
 
 def page(lang, title, body, page_name, loc=""):
