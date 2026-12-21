@@ -311,7 +311,7 @@ def about(lang):
         subh=f'<p style="color:var(--blue);font-weight:600;font-size:14px;margin-bottom:8px">{sub}</p>' if sub else ""
         biz+=f'<article class="card">{subh}<h3>{h}</h3><p>{p}</p>{link}</article>'
     body=f'''<main>
-<section class="page-hero"><div class="hero-bg"></div><div class="wrap">
+<section class="page-hero about-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">
 <div class="crumbs"><a href="{P["home"]}">{t["crumb_home"]}</a><span>/</span><span>{t["nav"][1][1]}</span></div>
 <h1>{t["nav"][1][1]}</h1><p class="lead">{t["ab_lead"]}</p></div></section>
 
