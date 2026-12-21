@@ -60,7 +60,7 @@ groups=[
      "Flexibility: bandwidth options of 2M, 4M, 6M, 8M, 10M, 1000M, 10GE and 100GE (node subset only); customers can adjust flexibly."], "two-col")]),
   dict(id="mpls-vpn", name="MPLS-VPN", title="MPLS-VPN",
    intro=["Drawing on PoPs across Mainland China and 250+ PoPs worldwide through integrated partner resources, ONE LINK MPLS VPN provides enterprises with a low-latency, highly secure and highly stable virtual private network. It helps enterprises connect closely with headquarters, branches, data centres, public clouds and private clouds, and keeps internal systems such as ERP running efficiently. ONE LINK MPLS VPN uses flexible traffic handling to ensure that high-priority services (voice and video) are transmitted first, keeping internal communications connected.",
-          "In addition to Layer 3 VPN services covering mainland China (excluding Xinjiang and Tibet), MPLS VPN also offers Layer 2 EVPN services in major cities nationwide. Customers can choose EVPL (point-to-point Layer 2 links) or VPLS (multipoint-to-multipoint Layer 2 networks) according to their needs."],
+          "In addition to Layer 3 VPN services covering mainland China, MPLS VPN also offers Layer 2 EVPN services in major cities nationwide. Customers can choose EVPL (point-to-point Layer 2 links) or VPLS (multipoint-to-multipoint Layer 2 networks) according to their needs."],
    blocks=[("feat","Product features",[
      ("Rich networking resources","62 PoPs in 39 cities nationwide, and 2000+ PoPs worldwide (integrated partner resources)"),
      ("Service quality, classes and guarantees","Multiple technologies ensure quality of service (QoS) and class of service (CoS), with end-to-end service support and highly competitive SLA guarantees"),
