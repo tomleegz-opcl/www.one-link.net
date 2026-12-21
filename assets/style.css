@@ -90,7 +90,7 @@ section{padding:104px 0}
 .about{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start}
 .about h2{font-size:clamp(28px,3vw,40px)}
 .about-intro{display:flex;flex-direction:column;min-width:0}
-.about-art{margin:28px 0 0;min-width:0;max-width:100%;border-radius:18px;overflow:hidden;border:1px solid #d5e6f2;background:#eef6fc;box-shadow:0 16px 36px rgba(10,26,51,.08)}
+.about-art{margin:28px 0 0;min-width:0;max-width:100%;border-radius:18px;overflow:hidden;border:1px solid #1d4e78;background:#0a1a33;box-shadow:0 16px 36px rgba(10,26,51,.12)}
 .about-art img{width:100%;height:auto;max-width:100%;display:block}
 .about .body p{font-size:17px}
 .about .body .more{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:600;margin-top:8px}
