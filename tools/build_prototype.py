@@ -67,10 +67,9 @@ T={
  members_h="ONE LINK集团成员",
  members=["One Link (HK) Technology Co., Limited","深圳市思翊诚科技有限公司","上海百事特信息科技股份有限公司"],
  biz_eyebrow="业务领域", biz_h2="我们的业务",
- biz=[("互联网服务","专业互联网接入申请服务","为企业提供便捷、高效的互联网接入申请服务，覆盖国内以及东南亚地区。"),
-      ("智算中心服务","","智算中心托管服务是一种提供人工智能应用所需算力、数据和算法服务的综合性服务。"),
-      ("海外ICT服务","","ONE LINK培养储备了大量经验丰富的技术实施人员，很多都曾经有过在各一线厂商服役的经验，对主流软硬件的技术实施驾轻就熟，所有难题都将迎刃而解。"),
-      ("域名应用加速","","域名应用加速服务能够显著提升用户访问网站、应用等服务的速度和稳定性，助力企业提升用户体验，增强市场竞争力。")],
+ biz=[("网络业务","","互联网接入、专线、SD-WAN 与 SASE 安全服务，覆盖国内及东南亚地区。","../network/"),
+      ("智算中心服务","","智算中心托管服务是一种提供人工智能应用所需算力、数据和算法服务的综合性服务。",""),
+      ("海外ICT服务","","现场及MA服务、IT外包服务，由经验丰富的技术实施人员提供支持。","../ict/")],
  slogan="业界领先的智算网络服务商",
  crumb_home="首页",
 ),
@@ -136,10 +135,9 @@ T={
  members_h="ONE LINK Group Members",
  members=["One Link (HK) Technology Co., Limited","深圳市思翊诚科技有限公司","上海百事特信息科技股份有限公司"],
  biz_eyebrow="What we do", biz_h2="Our services",
- biz=[("Internet Services","Professional Internet access application services","Convenient, efficient Internet access application services for enterprises, covering Mainland China and Southeast Asia."),
-      ("AI Computing Centre Services","","AI computing centre hosting is a comprehensive service that provides the computing power, data and algorithm services required by AI applications."),
-      ("Overseas ICT Services","","ONE LINK has trained and built up a large pool of experienced technical implementation staff, many of whom previously worked at leading vendors and are thoroughly familiar with implementing mainstream hardware and software."),
-      ("Domain &amp; Application Acceleration","","Domain and application acceleration significantly improves the speed and stability of access to websites and applications, helping enterprises enhance user experience and market competitiveness.")],
+ biz=[("Network Services","","Internet access, leased lines, SD-WAN and SASE security services, covering Mainland China and Southeast Asia.","../network/"),
+      ("AI Computing Centre Services","","AI computing centre hosting is a comprehensive service that provides the computing power, data and algorithm services required by AI applications.",""),
+      ("Overseas ICT Services","","On-site &amp; MA services and IT outsourcing services, supported by experienced technical implementation staff.","../ict/")],
  slogan="The Leading AI Computing Network Service Provider",
  crumb_home="Home",
 )}
@@ -294,9 +292,14 @@ def about(lang):
     mem="".join(f"<li>{m}</li>" for m in t["members"])
     lic="".join(f"<li>{x}</li>" for x in t["lic"])
     biz=""
-    for h,sub,p in t["biz"]:
+    for h,sub,p,href in t["biz"]:
         is_ai = h in ("智算中心服务","AI Computing Centre Services")
-        link=f'<a class="lnk" href="{AI}" target="_blank" rel="noopener">{t["ai_lnk"]} {EXT_ICON}</a>' if is_ai else ""
+        if is_ai:
+            link=f'<a class="lnk" href="{AI}" target="_blank" rel="noopener">{t["ai_lnk"]} {EXT_ICON}</a>'
+        elif href:
+            link=f'<a class="lnk" href="{href}">{t["cards"][0][4]} →</a>'
+        else:
+            link=""
         subh=f'<p style="color:var(--blue);font-weight:600;font-size:14px;margin-bottom:8px">{sub}</p>' if sub else ""
         biz+=f'<article class="card">{subh}<h3>{h}</h3><p>{p}</p>{link}</article>'
     body=f'''<main>
