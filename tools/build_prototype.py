@@ -7,15 +7,15 @@ T={
 "zh-CN":dict(
  code="zh-CN", other="en", other_label="EN", self_label="简体",
  title_home="ONE LINK｜业界领先的智算网络服务商",
- title_about="关于ONE LINK｜ONE LINK",
+ title_about="关于 ONE LINK｜ONE LINK",
  desc="ONE LINK｜业界领先的智算网络服务商。以专业网络，赋能世界级 AI。",
  top_tel="电话 400-863-0102",
- nav=[("home","首页"),("about","关于ONE LINK"),("network","网络业务"),("ai","智算中心服务"),("info","企业信息"),("contact","联系我们")],
+ nav=[("home","首页"),("about","关于 ONE LINK"),("network","网络业务"),("ai","智算中心服务"),("info","企业信息"),("contact","联系我们")],
  mega=[("互联网服务",[("互联网接入","network"),("域名应用加速","network")]),
        ("专线服务",[("IEPL","network"),("MPLS-VPN","network"),("云专线","network")]),
-       ("SD-WAN",[("SD-WAN组网","network"),("SAAS应用加速","network")]),
+       ("SD-WAN",[("SD-WAN组网","network"),("SaaS 应用加速","network")]),
        ("SASE",[("ZTNA（零信任）","network"),("SDR（终端安全）","network"),("XDLP（数据安全）","network")])],
- info_sub=[("ONE LINK动态","info"),("诚聘英才","info")],
+ info_sub=[("ONE LINK 动态","info"),("诚聘英才","info")],
  contact_btn="联系我们",
  ai_nav_tip="将在新窗口打开 ONE LINK DCS 官网 onelinkdcs.com",
  hero_kicker="ONE LINK",
@@ -46,7 +46,7 @@ T={
       ("专线服务","MPLS-VPN","低延时、高安全、高稳定性的虚拟专用网络。"),
       ("专线服务","云专线","灵活的端到云、云到云的高速网络连接服务。"),
       ("SD-WAN","SD-WAN组网","软件定义广域网，从集中化控制台进行流量决策。"),
-      ("SD-WAN","SAAS应用加速","基于全球分布式边缘网络，实现海内外超低时延访问。"),
+      ("SD-WAN","SaaS 应用加速","基于全球分布式边缘网络，实现海内外超低时延访问。"),
       ("SASE","ZTNA · SDR · XDLP","零信任安全访问、终端安全与数据安全。")],
  cred_eyebrow="资质与认可", cred_h2="牌照与行业认可",
  creds=[("工信部","获批固定网国内数据传送业务、互联网数据中心业务、内容分发网络业务等运营牌照"),
@@ -72,6 +72,7 @@ T={
       ("智算中心服务","","智算中心托管服务是一种提供人工智能应用所需算力、数据和算法服务的综合性服务。","")],
  slogan="业界领先的智算网络服务商",
  crumb_home="首页",
+ menu_label="菜单",
 ),
 "en":dict(
  code="en", other="zh-CN", other_label="简体", self_label="EN",
@@ -140,6 +141,7 @@ T={
       ("AI Computing Centre Services","","AI computing centre hosting is a comprehensive service that provides the computing power, data and algorithm services required by AI applications.","")],
  slogan="The Leading AI Computing Network Service Provider",
  crumb_home="Home",
+ menu_label="Menu",
 )}
 
 ICONS={
@@ -189,7 +191,7 @@ def header(t, lang, page, loc):
 <header class="header"><div class="wrap">
 <a class="logo" href="{P["home"]}"><img src="{P["assets"]}img/logo-color.png" alt="ONE LINK" width="374" height="80"></a>
 <div class="mob-lang">{langsw}</div>
-<button class="burger" aria-label="Menu" aria-expanded="false" onclick="document.body.classList.toggle('menu-open')"><span></span><span></span><span></span></button>
+<button class="burger" aria-label="{t.get("menu_label","Menu")}" aria-expanded="false" onclick="document.body.classList.toggle('menu-open')"><span></span><span></span><span></span></button>
 <ul class="nav">{nav}</ul>
 </div></header>'''
 
@@ -214,6 +216,8 @@ def footer(t, lang, loc=""):
 def page(lang, title, body, page_name, loc=""):
     t=T[lang]
     P=paths(lang,loc)
+    if lang=="zh-CN":
+        title=title.replace(" | ", "｜")
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>

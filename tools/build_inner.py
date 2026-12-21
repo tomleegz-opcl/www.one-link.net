@@ -133,10 +133,11 @@ def news_detail(lang,i):
         content+=('<h3>%s</h3>' if k=="h" else '<p>%s</p>')%x
     newer=c["news"][i-1] if i>0 else None
     older=c["news"][i+1] if i+1<len(c["news"]) else None
+    colon="：" if lang=="zh-CN" else ": "
     pg='<div class="pager"><span>%s</span><a href="%s">%s</a><span>%s</span></div>'%(
-        ('<a href="../%s/">← %s：%s</a>'%(newer["slug"],ui["prev"],newer["title"])) if newer else "",
+        ('<a href="../%s/">← %s%s%s</a>'%(newer["slug"],ui["prev"],colon,newer["title"])) if newer else "",
         P["news"],ui["back_news"],
-        ('<a href="../%s/">%s：%s →</a>'%(older["slug"],ui["next"],older["title"])) if older else "")
+        ('<a href="../%s/">%s%s%s →</a>'%(older["slug"],ui["next"],colon,older["title"])) if older else "")
     info=t["nav"][4][1]
     s='<main><section><div class="wrap"><article class="article">%s<div class="meta"><time>%s</time><span>%s</span></div><h1>%s</h1><div class="banner">%s</div><div class="content">%s</div>%s</article></div></section>%s</main>'%(
         crumbs(P,t,[(info,None),(c["news_title"],P["news"]),(n["title"],None)]).replace('class="crumbs"','class="crumbs" style="color:var(--muted);margin-bottom:28px"'),
@@ -158,7 +159,8 @@ def job_detail(lang,i):
     secs="".join('<h2>%s</h2><ol>%s</ol>'%(h,"".join('<li>%s</li>'%x for x in items)) for h,items in j["sections"])
     info=t["nav"][4][1]
     s=hero(P,t,j["title"],"",crumbs(P,t,[(info,None),(c["careers_title"],P["careers"]),(j["title"],None)]))
-    side='<aside class="side-card job-side"><h3>%s</h3><p style="margin:0 0 6px">%s：<a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></p><p style="margin:0">%s：<a href="tel:4008630102">400-863-0102</a></p><a class="btn btn-primary apply" href="mailto:MARKETING@ONE-LINK.NET?subject=%s">%s</a><a class="apply" style="display:block;text-align:center;margin-top:14px;color:#0072ce;font-weight:600" href="%s">← %s</a></aside>'%(ui["apply"],ui["apply_note"],t["f_tel"],j["title"].replace(" ","%20"),ui["apply"],P["careers"],ui["back_jobs"])
+    colon="：" if lang=="zh-CN" else ": "
+    side='<aside class="side-card job-side"><h3>%s</h3><p style="margin:0 0 6px">%s%s<a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></p><p style="margin:0">%s%s<a href="tel:4008630102">400-863-0102</a></p><a class="btn btn-primary apply" href="mailto:MARKETING@ONE-LINK.NET?subject=%s">%s</a><a class="apply" style="display:block;text-align:center;margin-top:14px;color:#0072ce;font-weight:600" href="%s">← %s</a></aside>'%(ui["apply"],ui["apply_note"],colon,t["f_tel"],colon,j["title"].replace(" ","%20"),ui["apply"],P["careers"],ui["back_jobs"])
     s+='<main><section><div class="wrap job-detail"><div><p style="color:var(--muted);font-size:14.5px">%s %s</p>%s</div>%s</div></section>%s</main>'%(ui["posted"],j["date"],secs,side,cta(P,t))
     return B.page(lang, j["title"]+" | "+c["careers_title"]+" | ONE LINK", s, "job", "careers/%s/"%j["slug"])
 
@@ -179,7 +181,7 @@ def contact(lang):
     )
     s='<section class="page-hero contact-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>'%(
         crumbs(P,t,[(k["title"],None)]), k["title"], k["lead"])
-    phone_note="业务咨询与合作洽谈" if zh else "Business inquiries and partnerships"
+    phone_note="业务咨询与合作洽谈" if zh else "Business enquiries and partnerships"
     email_note="方案与报价请发邮件" if zh else "Send us your requirements for a proposal or quote"
     call_btn="一键拨打" if zh else "Call now"
     mail_btn="发送邮件" if zh else "Send email"
