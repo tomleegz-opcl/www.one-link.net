@@ -345,6 +345,7 @@ html[lang="en"] .nav>li>a{padding:0 9px;font-size:14px}
 .article .banner svg{width:100%;height:auto;display:block}
 .article .content{font-size:17px;line-height:1.9;color:#2f3d50}
 .article .content p{margin-bottom:1.2em}
+.article .content a{color:var(--blue);text-decoration:underline}
 .article .content h3{font-size:19px;margin:28px 0 8px}
 .pager{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:48px;padding-top:24px;font-size:15px}
 .pager a{color:var(--ink);font-weight:500}

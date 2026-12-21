@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import os, sys, html
+import os, sys, html, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_prototype as B
 from content_zh_net import ZH as ZN
@@ -115,7 +115,7 @@ def tabs(P,c,active):
     return '<div class="list-hero-tabs"><a href="%s" class="%s">%s</a><a href="%s" class="%s">%s</a></div>'%(P["news"],"on" if active=="news" else "",c["news_title"],P["careers"],"on" if active=="careers" else "",c["careers_title"])
 
 def excerpt(n,lang):
-    txt=[x for k,x in n["body"] if k=="p"][0]
+    txt=re.sub(r"<[^>]+>","",[x for k,x in n["body"] if k=="p"][0])
     lim=90 if lang=="zh-CN" else 200
     return txt if len(txt)<=lim else txt[:lim].rstrip()+"…"
 
