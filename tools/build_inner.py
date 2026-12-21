@@ -163,7 +163,7 @@ def job_detail(lang,i):
     info=t["nav"][4][1]
     s=hero(P,t,j["title"],"",crumbs(P,t,[(info,None),(c["careers_title"],P["careers"]),(j["title"],None)]))
     colon="：" if lang=="zh-CN" else ": "
-    side='<aside class="side-card job-side"><h3>%s</h3><p style="margin:0 0 6px">%s%s<a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></p><p style="margin:0">%s%s<a href="tel:4008630102">400-863-0102</a></p><a class="btn btn-primary apply" href="mailto:MARKETING@ONE-LINK.NET?subject=%s">%s</a><a class="apply" style="display:block;text-align:center;margin-top:14px;color:#0072ce;font-weight:600" href="%s">← %s</a></aside>'%(ui["apply"],ui["apply_note"],colon,t["f_tel"],colon,j["title"].replace(" ","%20"),ui["apply"],P["careers"],ui["back_jobs"])
+    side='<aside class="side-card job-side"><h3>%s</h3><p style="margin:0">%s%s<a href="mailto:HR@ONE-LINK.NET">HR@ONE-LINK.NET</a></p><a class="btn btn-primary apply" href="mailto:HR@ONE-LINK.NET?subject=%s">%s</a><a class="apply" style="display:block;text-align:center;margin-top:14px;color:#0072ce;font-weight:600" href="%s">← %s</a></aside>'%(ui["apply"],ui["apply_note"],colon,j["title"].replace(" ","%20"),ui["apply"],P["careers"],ui["back_jobs"])
     s+='<main><section><div class="wrap job-detail"><div><p style="color:var(--muted);font-size:14.5px">%s %s</p>%s</div>%s</div></section>%s</main>'%(ui["posted"],j["date"],secs,side,cta(P,t))
     return B.page(lang, j["title"]+" | "+c["careers_title"]+" | ONE LINK", s, "job", "careers/%s/"%j["slug"])
 
