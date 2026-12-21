@@ -53,7 +53,9 @@ T={
         ("OFCA","荣获香港通讯事务管理局 (OFCA) 颁发 SBO Licence"),
         ("APNIC","正式成为 APNIC 会员")],
  news_eyebrow="企业信息", news_h2="ONE LINK 动态",
- news=[("2025-08-07","ONE LINK 成功入围深圳电信政企DICT合作伙伴名录"),
+ news=[("2026-10-09","ONE LINK 数据中心服务事业部独立网站 onelinkdcs.com 正式上线"),
+       ("2026-06-10","ONE LINK 正式成立数据中心服务事业部，从香港出发服务亚洲"),
+       ("2025-08-07","ONE LINK 成功入围深圳电信政企DICT合作伙伴名录"),
        ("2025-04-17","ONE LINK 正式成为APNIC会员"),
        ("2025-03-20","ONE LINK 荣获香港通讯事务管理局 (OFCA) 颁发 SBO Licence"),
        ("2024-12-06","ONE LINK获批工信部相关运营牌照")],
@@ -123,7 +125,9 @@ T={
         ("OFCA","Awarded a Services-Based Operator (SBO) Licence by the Hong Kong Office of the Communications Authority (OFCA)"),
         ("APNIC","Became a member of APNIC")],
  news_eyebrow="Corporate information", news_h2="ONE LINK News",
- news=[("2025-08-07","ONE LINK shortlisted in the Shenzhen Telecom government &amp; enterprise DICT partner directory"),
+ news=[("2026-10-09","ONE LINK Data Centre Service Division Launches Dedicated Website onelinkdcs.com"),
+       ("2026-06-10","ONE LINK Launches Data Centre Service Division, Serving Asia from Hong Kong"),
+       ("2025-08-07","ONE LINK shortlisted in the Shenzhen Telecom government &amp; enterprise DICT partner directory"),
        ("2025-04-17","ONE LINK officially becomes an APNIC member"),
        ("2025-03-20","ONE LINK awarded an SBO Licence by the Hong Kong Office of the Communications Authority (OFCA)"),
        ("2024-12-06","ONE LINK granted MIIT operating licences")],
@@ -152,7 +156,7 @@ ICONS={
 
 SUB={"internet-access":"network/#internet-access","domain-acceleration":"network/#domain-acceleration","iepl":"network/#iepl","mpls-vpn":"network/#mpls-vpn","cloud":"network/#cloud","sdwan":"network/#sdwan","saas":"network/#saas","ztna":"network/#ztna","sdr":"network/#sdr","xdlp":"network/#xdlp","news":"news/","careers":"careers/"}
 MEGA_KEYS=[["internet-access","domain-acceleration"],["iepl","mpls-vpn","cloud"],["sdwan","saas"],["ztna","sdr","xdlp"]]
-NEWS_SLUGS=["shenzhen-telecom-dict","apnic","ofca-sbo","miit-licences"]
+NEWS_SLUGS=["onelinkdcs-website-launch","dcs-division-launch","shenzhen-telecom-dict","apnic","ofca-sbo","miit-licences"]
 JOB_SLUGS=["project-delivery-manager","network-operations-engineer","noc-backbone-engineer"]
 
 def paths(lang, loc):
