@@ -214,7 +214,7 @@ def footer(t, lang, loc=""):
 <div><h4>{t["f_nav"]}</h4><ul>{navs}</ul></div>
 <div><h4>{t["f_contact"]}</h4><ul class="addr"><li><b>{t["f_tel"]}</b><span><a href="tel:4008630102">400-863-0102</a></span></li><li><b>{t["f_mail"]}</b><span><a href="mailto:MARKETING@ONE-LINK.NET">MARKETING@ONE-LINK.NET</a></span></li>{addr}</ul></div>
 </div>
-<div class="bottom"><span>{t["copy"]}</span></div>
+<div class="bottom"><span>{t["copy"]}</span><a class="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;opacity:.85">苏ICP备2025176996号-1</a></div>
 </div></footer>'''
 
 def page(lang, title, body, page_name, loc=""):
