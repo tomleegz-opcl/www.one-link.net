@@ -15,7 +15,7 @@ def notfound():
     zh=B.T["zh-CN"]; en=B.T["en"]
     def hdr(t,lang,loc_other):
         pass
-    body_zh='''<section class="page-hero"><div class="hero-bg"></div><div class="wrap"><h1>页面未找到 / Page not found</h1><p class="lead">您访问的页面不存在或已被移动。<br>The page you are looking for does not exist or has been moved.</p></div></section>
+    body_zh='''<section class="page-hero about-hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap"><h1>页面未找到 / Page not found</h1><p class="lead">您访问的页面不存在或已被移动。<br>The page you are looking for does not exist or has been moved.</p></div></section>
 <main><section><div class="wrap" style="text-align:center"><div class="actions" style="justify-content:center"><a class="btn btn-primary" href="zh-cn/">返回首页（简体中文）</a><a class="btn btn-outline" href="en/">Home (English)</a></div></div></section></main>'''
     html=B.page("zh-CN","页面未找到 | ONE LINK",body_zh,"","")
     # page() 按语言目录算 ../；404 在站点根，去掉这段前缀，不要再加 /。
