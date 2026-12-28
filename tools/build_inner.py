@@ -26,9 +26,6 @@ def crumbs(P,t,items):
         parts.append('<a href="%s">%s</a>'%(href,label) if href else '<span>%s</span>'%label)
     return '<div class="crumbs">'+'<span>/</span>'.join(parts)+'</div>'
 
-def hero(P,t,title,lead,cr):
-    return '<section class="page-hero"><div class="hero-bg"></div><div class="wrap">%s<h1>%s</h1>%s</div></section>'%(cr,title,('<p class="lead">%s</p>'%lead) if lead else "")
-
 def photo_hero(cls,title,lead,cr):
     return '<section class="page-hero %s"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">%s<h1>%s</h1>%s</div></section>'%(cls,cr,title,('<p class="lead">%s</p>'%lead) if lead else "")
 
@@ -86,7 +83,7 @@ def network(lang):
     t=B.T[lang]; c=C[lang]; P=B.paths(lang,"network/"); ui=c["ui"]
     loc="zh-cn" if lang=="zh-CN" else "en"
     sub='<nav class="subnav"><div class="wrap">'+"".join('<a href="#%s">%s</a>'%(g["id"],g["name"]) for g in c["groups"])+'</div></nav>'
-    body=hero(P,t,c["net_title"],c["net_lead"],crumbs(P,t,[(c["net_title"],None)]))
+    body=photo_hero("network-hero",c["net_title"],c["net_lead"],crumbs(P,t,[(c["net_title"],None)]))
     ov='<div class="ov-grid">'
     for g in c["groups"]:
         ov+='<div class="ov"><h3>%s</h3><ul>%s</ul></div>'%(g["name"],"".join('<li><a href="#%s"><span>%s</span><span>→</span></a></li>'%(it["id"],it["name"]) for it in g["items"]))
@@ -161,7 +158,7 @@ def job_detail(lang,i):
     t=B.T[lang]; c=C[lang]; j=c["jobs"][i]; P=B.paths(lang,"careers/%s/"%j["slug"]); ui=c["ui"]
     secs="".join('<h2>%s</h2><ol>%s</ol>'%(h,"".join('<li>%s</li>'%x for x in items)) for h,items in j["sections"])
     info=t["nav"][4][1]
-    s=hero(P,t,j["title"],"",crumbs(P,t,[(info,None),(c["careers_title"],P["careers"]),(j["title"],None)]))
+    s=photo_hero("careers-hero",j["title"],"",crumbs(P,t,[(info,None),(c["careers_title"],P["careers"]),(j["title"],None)]))
     colon="：" if lang=="zh-CN" else ": "
     side='<aside class="side-card job-side"><h3>%s</h3><p style="margin:0">%s%s<a href="mailto:HR@ONE-LINK.NET">HR@ONE-LINK.NET</a></p><a class="btn btn-primary apply" href="mailto:HR@ONE-LINK.NET?subject=%s">%s</a><a class="apply" style="display:block;text-align:center;margin-top:14px;color:#0072ce;font-weight:600" href="%s">← %s</a></aside>'%(ui["apply"],ui["apply_note"],colon,j["title"].replace(" ","%20"),ui["apply"],P["careers"],ui["back_jobs"])
     s+='<main><section><div class="wrap job-detail"><div><p style="color:var(--muted);font-size:14.5px">%s %s</p>%s</div>%s</div></section>%s</main>'%(ui["posted"],j["date"],secs,side,cta(P,t))
